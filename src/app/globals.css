@@ -740,7 +740,7 @@ h4,
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 480px;
+  height: 540px;
   position: relative;
   width: 100%;
 }
@@ -1671,4 +1671,123 @@ h4,
 
 .contact-error button:hover {
   text-decoration: underline;
+}
+
+/* ==========================================================
+   Project deck cards with vector cover art
+   ========================================================== */
+.deck-cover {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.project-cover-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.deck-cover::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 30%;
+  background: linear-gradient(180deg, transparent, rgba(15, 22, 38, 0.9));
+  pointer-events: none;
+}
+
+.deck-cover-index {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: #cbd5e1;
+  padding: 0.15rem 0.45rem;
+  border-radius: 6px;
+  background: rgba(10, 15, 28, 0.7);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  z-index: 1;
+}
+
+.deck-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.1rem 1.3rem 1.2rem;
+  min-height: 0;
+}
+
+.deck-title {
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #f8fafc;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.deck-impact {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  margin-top: 0.3rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.deck-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+}
+
+.deck-tech span {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: #cbd5e1;
+  padding: 0.22rem 0.5rem;
+  border-radius: 6px;
+  background: rgba(148, 163, 184, 0.07);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.deck-cta {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+/* subtle cover animations */
+.cover-flow { animation: coverFlow 1.4s linear infinite; }
+.cover-pulse { animation: coverPulse 2s ease-in-out infinite; }
+.cover-wave { transform-box: fill-box; transform-origin: center; animation: coverWave 1.2s ease-in-out infinite; }
+.cover-bar { transform-box: fill-box; transform-origin: bottom; animation: coverBar 3s ease-in-out infinite; }
+.cover-ring { transform-box: fill-box; transform-origin: center; animation: coverRing 3s ease-in-out infinite; }
+
+@keyframes coverFlow { to { stroke-dashoffset: -18; } }
+@keyframes coverPulse { 50% { opacity: 0.35; } }
+@keyframes coverWave { 50% { transform: scaleY(0.45); } }
+@keyframes coverBar { 50% { transform: scaleY(0.82); } }
+@keyframes coverRing { 50% { transform: scale(1.08); opacity: 0.6; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cover-flow, .cover-pulse, .cover-wave, .cover-bar, .cover-ring { animation: none !important; }
+}
+
+.grid-cover {
+  margin: -2rem -2rem 1.5rem;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
 }

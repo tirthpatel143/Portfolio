@@ -12,6 +12,7 @@ import { useState, useEffect, useRef, useMemo } from "react";
 import NeuralBackground from "@/components/ui/NeuralBackground";
 import SwarmVisualizer from "@/components/ui/SwarmVisualizer";
 import RagPipelineVisual from "@/components/ui/RagPipelineVisual";
+import ProjectCover, { coverFor } from "@/components/ui/ProjectCover";
 
 // Inline Custom SVGs for Robust Icons
 const GithubIcon = ({ size = 20, className = "" }: { size?: number; className?: string }) => (
@@ -2516,8 +2517,8 @@ export default function Home() {
                   className="deck-container"
                   style={{
                     position: 'relative',
-                    width: '290px',
-                    height: '380px',
+                    width: 'min(330px, 80vw)',
+                    height: '440px',
                     cursor: 'pointer',
                   }}
                   onMouseEnter={() => setIsDeckHovered(true)}
@@ -2536,9 +2537,9 @@ export default function Home() {
                     const mid = (total - 1) / 2;
                     const offset = idx - mid; // -2, -1, 0, 1, 2
 
-                    const fanRotate = isDeckHovered ? offset * 12 : offset * 3;
-                    const fanX = isDeckHovered ? offset * 42 : offset * 6;
-                    const fanY = isDeckHovered ? Math.abs(offset) * 12 : 0;
+                    const fanRotate = isDeckHovered ? offset * 6 : offset * 2.5;
+                    const fanX = isDeckHovered ? offset * 44 + 30 : offset * 8;
+                    const fanY = isDeckHovered ? Math.abs(offset) * 10 : Math.abs(offset) * 4;
 
                     // Scale active or hovered cards larger
                     const scale = isHoveredCard ? 1.06 : isSelected ? 1.03 : 1 - Math.abs(offset) * 0.03;
@@ -2566,12 +2567,11 @@ export default function Home() {
                           width: '100%',
                           height: '100%',
                           borderRadius: '24px',
-                          background: 'rgba(15, 22, 38, 0.95)',
-                          border: `1.5px solid ${isSelected ? cardColor : 'rgba(255, 255, 255, 0.05)'}`,
-                          padding: '2.5rem',
+                          background: '#0f1626',
+                          border: `1.5px solid ${isSelected ? cardColor : 'rgba(148, 163, 184, 0.12)'}`,
+                          padding: 0,
                           display: 'flex',
                           flexDirection: 'column',
-                          justifyContent: 'space-between',
                           boxShadow: isSelected
                             ? `0 15px 40px ${cardColor}15, 0 0 25px rgba(0,0,0,0.8)`
                             : `0 8px 30px rgba(0,0,0,0.5)`,
@@ -2598,128 +2598,29 @@ export default function Home() {
                           boxShadow: `0 20px 40px ${cardColor}25`,
                         }}
                       >
-                        {/* Card Background Auroras */}
-                        <div
-                          style={{
-                            position: 'absolute',
-                            top: '-50%',
-                            left: '-50%',
-                            width: '200%',
-                            height: '200%',
-                            background: `radial-gradient(circle, ${cardColor}08 0%, transparent 60%)`,
-                            pointerEvents: 'none',
-                            borderRadius: 'inherit'
-                          }}
-                        />
+                        {/* Cover art */}
+                        <div className="deck-cover">
+                          <ProjectCover variant={coverFor(proj.title)} accent={cardColor} />
+                        </div>
 
-                        {/* Top Label */}
-                        <div className="flex" style={{ justifyContent: 'space-between', alignItems: 'center', width: '100%', position: 'relative', zIndex: 2 }}>
-                          <div style={{ width: '40px', height: '40px', background: `${cardColor}15`, borderRadius: '12px', border: `1px solid ${cardColor}30`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: cardColor }}>
-                            {proj.category.includes("AI") ? (
-                              <Sparkles size={20} />
-                            ) : proj.category.includes("Data") ? (
-                              <Database size={20} />
-                            ) : (
-                              <Cpu size={20} />
-                            )}
+                        {/* Card body */}
+                        <div className="deck-body">
+                          <div className="flex" style={{ alignItems: 'center', gap: '0.5rem', marginBottom: '0.6rem' }}>
+                            <span style={{ width: 26, height: 26, borderRadius: 8, display: 'grid', placeItems: 'center', background: `${cardColor}1f`, border: `1px solid ${cardColor}40`, color: cardColor }}>
+                              {proj.category.includes("AI") ? <Sparkles size={14} /> : proj.category.includes("Data") ? <Database size={14} /> : <Cpu size={14} />}
+                            </span>
+                            <span style={{ fontSize: '0.72rem', fontWeight: 600, color: cardColor, letterSpacing: '0.04em', textTransform: 'uppercase' }}>{proj.category}</span>
                           </div>
-                          <span className="tag" style={{ fontSize: '0.65rem', background: 'rgba(255,255,255,0.03)', color: '#94a3b8', border: '1px solid rgba(255,255,255,0.05)' }}>
-                            {proj.category}
-                          </span>
-                        </div>
-
-                        {/* Simulated Graphic Visualizer Mockup */}
-                        <div style={{ height: '140px', width: '100%', position: 'relative', overflow: 'hidden', margin: '2rem 0', borderRadius: '16px', background: 'rgba(0,0,0,0.4)', border: '1px solid rgba(255,255,255,0.02)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                          {idx === 0 && (
-                            /* RAG ChatBot Node Diagram */
-                            <div className="flex" style={{ gap: '1.2rem', alignItems: 'center' }}>
-                              <div className="swarm-node-pulse" style={{ background: cardColor, width: '12px', height: '12px', borderRadius: '50%' }} />
-                              <div style={{ height: '2px', width: '40px', background: `linear-gradient(90deg, ${cardColor}, rgba(255,255,255,0.05))` }} />
-                              <div className="swarm-node-pulse" style={{ background: '#14b8a6', width: '8px', height: '8px', borderRadius: '50%' }} />
-                            </div>
-                          )}
-                          {idx === 1 && (
-                            /* SEO audit crawl lines */
-                            <div className="flex" style={{ flexDirection: 'column', gap: '0.5rem', width: '80%' }}>
-                              <div style={{ height: '6px', width: '100%', background: `linear-gradient(90deg, ${cardColor}, transparent)`, borderRadius: '3px' }} />
-                              <div style={{ height: '6px', width: '70%', background: `linear-gradient(90deg, ${cardColor}, transparent)`, borderRadius: '3px' }} />
-                              <div style={{ height: '6px', width: '85%', background: `linear-gradient(90deg, ${cardColor}, transparent)`, borderRadius: '3px' }} />
-                            </div>
-                          )}
-                          {idx === 2 && (
-                            /* Stock forecast chart wave lines */
-                            <svg width="80%" height="60" viewBox="0 0 100 30" fill="none" style={{ overflow: 'visible' }}>
-                              <path d="M0,20 Q15,5 30,15 T60,5 T90,25 T100,10" stroke={cardColor} strokeWidth="2.5" strokeLinecap="round" />
-                              <path d="M0,20 Q15,5 30,15 T60,5 T90,25 T100,10 L100,30 L0,30 Z" fill={`url(#grad-${idx})`} opacity="0.08" />
-                              <defs>
-                                <linearGradient id={`grad-${idx}`} x1="0" y1="0" x2="0" y2="1">
-                                  <stop offset="0%" stopColor={cardColor} stopOpacity={0.8} />
-                                  <stop offset="100%" stopColor={cardColor} stopOpacity={0} />
-                                </linearGradient>
-                              </defs>
-                            </svg>
-                          )}
-                          {idx === 3 && (
-                            /* Social media bar chart matrix */
-                            <div className="flex" style={{ alignItems: 'flex-end', gap: '0.6rem', height: '60px' }}>
-                              {[25, 45, 75, 35, 60].map((h, bIdx) => (
-                                <div key={bIdx} style={{ width: '12px', height: `${h}%`, background: `linear-gradient(180deg, ${cardColor}, rgba(0,0,0,0.8))`, borderRadius: '3px' }} />
-                              ))}
-                            </div>
-                          )}
-                          {idx === 4 && (
-                            /* Voice pyAudio waves */
-                            <div className="flex" style={{ gap: '0.3rem', alignItems: 'center', height: '40px' }}>
-                              {[8, 22, 12, 38, 26, 45, 18, 30, 10].map((h, wIdx) => (
-                                <motion.div
-                                  key={wIdx}
-                                  style={{
-                                    width: '4px',
-                                    height: `${h}px`,
-                                    background: cardColor,
-                                    borderRadius: '2px',
-                                    transformOrigin: 'bottom'
-                                  }}
-                                  animate={{ scaleY: [1, 0.4, 1] }}
-                                  transition={{ duration: 1.5, repeat: Infinity, delay: wIdx * 0.15 }}
-                                />
-                              ))}
-                            </div>
-                          )}
-                        </div>
-
-                        {/* Bottom title & index marker */}
-                        <div style={{ position: 'relative', zIndex: 2 }}>
-                          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: '#64748b', display: 'block', marginBottom: '0.2rem' }}>
-                            DIRECTIVE // 0{idx + 1}
-                          </span>
-                          <h4 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#ffffff' }}>
-                            {proj.title}
-                          </h4>
-                        </div>
-
-                        {/* Frosted Badge Overlay (Click to view) */}
-                        {isSelected && (
-                          <div style={{
-                            position: 'absolute',
-                            top: '50%',
-                            left: '50%',
-                            transform: 'translate(-50%, -50%)',
-                            background: 'rgba(255, 255, 255, 0.08)',
-                            backdropFilter: 'blur(10px)',
-                            border: '1px solid rgba(255, 255, 255, 0.1)',
-                            padding: '0.6rem 1.2rem',
-                            borderRadius: '50px',
-                            color: '#ffffff',
-                            fontSize: '0.8rem',
-                            fontWeight: 700,
-                            boxShadow: '0 8px 32px rgba(0,0,0,0.4)',
-                            pointerEvents: 'none',
-                            letterSpacing: '0.05em',
-                          }}>
-                            CLICK TO INSPECT
+                          <h4 className="deck-title">{proj.title}</h4>
+                          <p className="deck-impact">{proj.impact}</p>
+                          <div className="deck-tech">
+                            {proj.tech.slice(0, 3).map(t => <span key={t}>{t}</span>)}
+                            {proj.tech.length > 3 && <span>+{proj.tech.length - 3}</span>}
                           </div>
-                        )}
+                          <div className="deck-cta" style={{ color: isSelected ? cardColor : '#64748b' }}>
+                            {isSelected ? 'View case study' : 'Select project'} <ArrowRight size={14} />
+                          </div>
+                        </div>
                       </motion.div>
                     );
                   })}
@@ -2746,6 +2647,9 @@ export default function Home() {
                     style={{ padding: '2rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', height: '100%', cursor: 'pointer' }}
                     onClick={() => setSelectedProject(proj)}
                   >
+                    <div className="grid-cover">
+                      <ProjectCover variant={coverFor(proj.title)} accent={projectColors[projectsData.indexOf(proj) % projectColors.length]} />
+                    </div>
                     <div>
                       <div className="flex" style={{ justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.5rem' }}>
                         <div style={{ padding: '0.8rem', background: 'rgba(255, 255, 255, 0.03)', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.06)' }}>
@@ -2765,7 +2669,7 @@ export default function Home() {
                       <h3 style={{ fontSize: '1.5rem', fontWeight: 800, marginBottom: '1rem', color: '#ffffff' }}>
                         {proj.title}
                       </h3>
-                      <p style={{ color: '#94a3b8', fontSize: '0.95rem', lineHeight: 1.6, marginBottom: '1.5rem' }}>
+                      <p style={{ color: '#94a3b8', fontSize: '0.95rem', lineHeight: 1.6, marginBottom: '1.5rem', display: '-webkit-box', WebkitLineClamp: 4, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
                         {proj.description}
                       </p>
 
