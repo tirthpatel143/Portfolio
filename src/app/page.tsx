@@ -1,27 +1,30 @@
 "use client";
 
-import { 
-  ArrowRight, Code2, Briefcase, Mail, ExternalLink, 
-  Terminal, Cpu, Globe, Rocket, MessageSquare, 
+import {
+  ArrowRight, Code2, Briefcase, Mail, ExternalLink,
+  Terminal, Cpu, Globe, Rocket, MessageSquare,
   Layers, Database, Sparkles, Star, ChevronLeft, ChevronRight,
   CheckCircle2, MapPin, Award, Send, Phone, Menu, X, Clock, ChevronDown
 } from "lucide-react";
 import Image from "next/image";
 import { motion, AnimatePresence, useMotionValue, useSpring, useMotionTemplate } from "framer-motion";
 import { useState, useEffect, useRef, useMemo } from "react";
+import NeuralBackground from "@/components/ui/NeuralBackground";
+import SwarmVisualizer from "@/components/ui/SwarmVisualizer";
+import RagPipelineVisual from "@/components/ui/RagPipelineVisual";
 
 // Inline Custom SVGs for Robust Icons
 const GithubIcon = ({ size = 20, className = "" }: { size?: number; className?: string }) => (
-  <svg 
-    xmlns="http://www.w3.org/2000/svg" 
-    width={size} 
-    height={size} 
-    viewBox="0 0 24 24" 
-    fill="none" 
-    stroke="currentColor" 
-    strokeWidth="2" 
-    strokeLinecap="round" 
-    strokeLinejoin="round" 
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
     className={className}
   >
     <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
@@ -30,16 +33,16 @@ const GithubIcon = ({ size = 20, className = "" }: { size?: number; className?: 
 );
 
 const LinkedInIcon = ({ size = 20, className = "" }: { size?: number; className?: string }) => (
-  <svg 
-    xmlns="http://www.w3.org/2000/svg" 
-    width={size} 
-    height={size} 
-    viewBox="0 0 24 24" 
-    fill="none" 
-    stroke="currentColor" 
-    strokeWidth="2" 
-    strokeLinecap="round" 
-    strokeLinejoin="round" 
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
     className={className}
   >
     <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
@@ -180,62 +183,101 @@ const skillCategories = [
   {
     title: "AI & Machine Learning",
     icon: <Sparkles size={20} />,
-    color: "#6366f1",
+    color: "#3b82f6",
     skills: ["LangChain", "LlamaIndex", "RAG Systems", "Hermes Agent Framework", "Prompt Engineering", "OpenAI & OpenRouter APIs", "OpenCV", "Scikit-Learn"]
   },
   {
     title: "Backend & Databases",
     icon: <Database size={20} />,
-    color: "#ec4899",
+    color: "#14b8a6",
     skills: ["Python", "SQL", "FastAPI", "Flask", "PostgreSQL (pgvector)", "MySQL", "Qdrant Vector DB", "Faiss Indexing"]
   },
   {
     title: "Tools & Libraries",
     icon: <Cpu size={20} />,
-    color: "#06b6d4",
+    color: "#0ea5e9",
     skills: ["N8N", "MeiliSearch", "Docker", "Git / GitHub", "Power BI", "Google Analytics 4", "Pandas", "NumPy", "Seaborn", "Matplotlib"]
   },
   {
     title: "Web Technologies",
     icon: <Globe size={20} />,
-    color: "#a855f7",
+    color: "#f59e0b",
     skills: ["HTML5", "CSS3", "JavaScript", "TypeScript", "Next.js", "React", "Vanilla CSS", "Tailwind CSS"]
   }
 ];
 
-// Timeline Data
-const timelineData = [
+// Experience & Education Data
+type TimelineItem = {
+  type: "experience" | "education";
+  title: string;
+  organization: string;
+  date: string;
+  location: string;
+  employment?: string;
+  current?: boolean;
+  description?: string;
+  highlights?: string[];
+  stack?: string[];
+};
+
+const timelineData: TimelineItem[] = [
+  {
+    type: "experience",
+    title: "Jr. AI/ML Developer",
+    organization: "iBoon Technology",
+    date: "Jul 2026 – Present",
+    location: "Gujarat, India",
+    employment: "Full-time",
+    current: true,
+    highlights: [
+      "Building and shipping LLM-powered features, from prompt design and retrieval to evaluation and deployment.",
+      "Developing RAG pipelines and vector-search services that ground model responses in company data.",
+      "Prototyping agentic workflows that automate multi-step business processes with tool-calling LLMs.",
+      "Collaborating with backend and product teams to expose ML models through production FastAPI services."
+    ],
+    stack: ["Python", "LangChain", "LlamaIndex", "FastAPI", "PostgreSQL / pgvector", "Docker"]
+  },
   {
     type: "experience",
     title: "AI/ML Intern",
-    organization: "The Special Character (On Site)",
-    date: "Dec 2025 - Present",
-    description: "Serving as a lead AI developer, I designed a RAG-based document retrieval system using LangChain, LlamaIndex, and PostgreSQL (pgvector). The software solution replaced manual keyword indexing, delivering automated information retrieval speeds and state-of-the-art AI automation for corporate data stores.",
-    location: "Gandhinagar, India"
+    organization: "The Special Character",
+    date: "Dec 2025 – Jun 2026",
+    location: "Gandhinagar, India",
+    employment: "Internship · On-site",
+    highlights: [
+      "Designed a RAG-based document retrieval system using LangChain, LlamaIndex and PostgreSQL (pgvector).",
+      "Replaced manual keyword indexing with automated semantic retrieval across internal document stores."
+    ],
+    stack: ["LangChain", "LlamaIndex", "pgvector", "Python"]
   },
   {
     type: "experience",
     title: "Data Science Trainee",
-    organization: "Zidio Development (Online)",
-    date: "15 June 2025 – 15 July 2025",
-    description: "Expanded my software engineer toolbox by mastering dynamic data analysis and data structuring. Programmed custom AI automation models to aggregate, clean, and analyze high-volume dataset pipelines, using Seaborn, Pandas, and Matplotlib.",
-    location: "Remote"
+    organization: "Zidio Development",
+    date: "Jun 2025 – Jul 2025",
+    location: "Remote",
+    employment: "Training · Remote",
+    highlights: [
+      "Built data pipelines to aggregate, clean and analyse high-volume datasets.",
+      "Produced exploratory analyses and visual reports with Pandas, Seaborn and Matplotlib."
+    ],
+    stack: ["Pandas", "Seaborn", "Matplotlib"]
   },
   {
     type: "education",
     title: "B.E. in Information Technology",
     organization: "LDRP Institute of Technology and Research",
     date: "Aug 2022 – May 2026",
-    description: "CGPA: 8.27 / 10 (Till 7th Semester). Undertook rigorous academic coursework in software engineering, distributed systems, object-oriented software design, database systems (DBMS), machine learning, algorithms, and artificial intelligence.",
-    location: "Gandhinagar, Gujarat"
+    location: "Gandhinagar, Gujarat",
+    description: "CGPA 8.27 / 10 (up to 7th semester). Coursework in machine learning, artificial intelligence, algorithms, DBMS, distributed systems and software engineering."
   },
   {
     type: "education",
-    title: "12-Science",
+    title: "Higher Secondary (12th Science)",
     organization: "P.P.G Experimental High School",
     date: "May 2021 – May 2022",
-    description: "Completed higher secondary education in Science stream with a strong focus on mathematics, logical reasoning, and analytical scientific methodologies.",
-    location: "Gujarat, India"
+    location: "Gujarat, India",
+    description: "Science stream with a focus on mathematics and analytical reasoning."
   }
 ];
 
@@ -258,7 +300,7 @@ const agentNodes: AgentNode[] = [
     x: 160,
     y: 160,
     size: 24,
-    color: "#6366f1",
+    color: "#3b82f6",
     desc: "Autonomous supervisor routing metrics and dispatching automated fixes via Hermes loops.",
     metric: "Active: 17 workers connected",
     logs: [
@@ -274,7 +316,7 @@ const agentNodes: AgentNode[] = [
     x: 60,
     y: 60,
     size: 20,
-    color: "#ec4899",
+    color: "#14b8a6",
     desc: "LlamaIndex pipeline querying Qdrant vector database to serve personalized Medusa storefront queries.",
     metric: "Latency: 28ms | 0% Hallucinations",
     logs: [
@@ -289,7 +331,7 @@ const agentNodes: AgentNode[] = [
     x: 260,
     y: 60,
     size: 20,
-    color: "#06b6d4",
+    color: "#0ea5e9",
     desc: "17 autonomous SEO agents crawling pages, auditing metrics, and pushing structural content updates.",
     metric: "95% Automation rate",
     logs: [
@@ -304,7 +346,7 @@ const agentNodes: AgentNode[] = [
     x: 260,
     y: 260,
     size: 20,
-    color: "#818cf8",
+    color: "#60a5fa",
     desc: "Full-stack time-series models comparing ARIMA vs LSTM to produce stock visualizer insights.",
     metric: "Forecasting Accuracy: 98%",
     logs: [
@@ -319,7 +361,7 @@ const agentNodes: AgentNode[] = [
     x: 60,
     y: 260,
     size: 20,
-    color: "#fda4af",
+    color: "#5eead4",
     desc: "Low-latency PyAudio voice capture parsing spoken triggers to drive systems integration.",
     metric: "Acoustic latency: 12ms",
     logs: [
@@ -342,12 +384,12 @@ const SpotlightCard = ({ children, className = "", style = {}, whileHover = {}, 
 
   const isStringHover = typeof whileHover === "string";
   const safeWhileHover = typeof whileHover === "object" ? whileHover : {};
-  
+
   const hoverStyles = {
     scale: 1.03,
     y: -6,
-    boxShadow: "0 20px 40px rgba(99, 102, 241, 0.15)",
-    borderColor: "rgba(99, 102, 241, 0.25)",
+    boxShadow: "0 20px 40px rgba(59, 130, 246, 0.15)",
+    borderColor: "rgba(59, 130, 246, 0.25)",
     ...safeWhileHover
   };
 
@@ -381,7 +423,7 @@ const SpotlightCard = ({ children, className = "", style = {}, whileHover = {}, 
           background: useMotionTemplate`
             radial-gradient(
               300px circle at ${mouseX}px ${mouseY}px,
-              rgba(99, 102, 241, 0.07),
+              rgba(59, 130, 246, 0.07),
               transparent 80%
             )
           `,
@@ -398,7 +440,7 @@ const SpotlightCard = ({ children, className = "", style = {}, whileHover = {}, 
           background: useMotionTemplate`
             radial-gradient(
               180px circle at ${mouseX}px ${mouseY}px,
-              rgba(99, 102, 241, 0.28),
+              rgba(59, 130, 246, 0.28),
               transparent 80%
             )
           `,
@@ -430,7 +472,7 @@ const techDockItems: TechDockItem[] = [
     bgColor: "rgba(56, 189, 248, 0.1)",
     icon: (
       <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M12.12 2c-3.13 0-2.93 1.35-2.93 1.35h1.58c1.64 0 2.21.9 2.21 2.22V7.1h3.18c1.67 0 3.03 1.25 3.03 2.92v2.8s.07 3.32-2.9 3.32h-.87V14.5c0-1.85-1.52-3.43-3.37-3.43H8.84v-2.8c0-1.63 1.29-3.03 2.91-3.03h2.82V3.35S14.86 2 12.12 2zm-.24 20c3.13 0 2.93-1.35 2.93-1.35h-1.58c-1.64 0-2.21-.9-2.21-2.22v-1.53H7.84c-1.67 0-3.03-1.25-3.03-2.92v-2.8s-.07-3.32 2.9-3.32h.87v1.62c0 1.85 1.52 3.43 3.37 3.43h3.2v2.8c0 1.63-1.29 3.03-2.91 3.03H8.22v1.89s-.27 1.35 2.46 1.35zM9.42 5.37c-.38 0-.7.31-.7.7 0 .38.32.7.7.7a.7.7 0 0 0 0-1.4zm5.16 13.26c-.38 0-.7.31-.7.7 0 .38.32.7.7.7a.7.7 0 0 0 0-1.4z"/>
+        <path d="M12.12 2c-3.13 0-2.93 1.35-2.93 1.35h1.58c1.64 0 2.21.9 2.21 2.22V7.1h3.18c1.67 0 3.03 1.25 3.03 2.92v2.8s.07 3.32-2.9 3.32h-.87V14.5c0-1.85-1.52-3.43-3.37-3.43H8.84v-2.8c0-1.63 1.29-3.03 2.91-3.03h2.82V3.35S14.86 2 12.12 2zm-.24 20c3.13 0 2.93-1.35 2.93-1.35h-1.58c-1.64 0-2.21-.9-2.21-2.22v-1.53H7.84c-1.67 0-3.03-1.25-3.03-2.92v-2.8s-.07-3.32 2.9-3.32h.87v1.62c0 1.85 1.52 3.43 3.37 3.43h3.2v2.8c0 1.63-1.29 3.03-2.91 3.03H8.22v1.89s-.27 1.35 2.46 1.35zM9.42 5.37c-.38 0-.7.31-.7.7 0 .38.32.7.7.7a.7.7 0 0 0 0-1.4zm5.16 13.26c-.38 0-.7.31-.7.7 0 .38.32.7.7.7a.7.7 0 0 0 0-1.4z" />
       </svg>
     )
   },
@@ -440,21 +482,21 @@ const techDockItems: TechDockItem[] = [
     bgColor: "rgba(5, 150, 105, 0.1)",
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="currentColor"/>
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="currentColor" />
       </svg>
     )
   },
   {
     name: "React",
-    color: "#00f0ff",
-    bgColor: "rgba(0, 240, 255, 0.1)",
+    color: "#60a5fa",
+    bgColor: "rgba(96, 165, 250, 0.1)",
     icon: (
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="12" r="2" fill="currentColor"/>
-        <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2z" opacity="0.1"/>
-        <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)"/>
-        <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(90 12 12)"/>
-        <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(150 12 12)"/>
+        <circle cx="12" cy="12" r="2" fill="currentColor" />
+        <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2z" opacity="0.1" />
+        <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)" />
+        <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(90 12 12)" />
+        <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(150 12 12)" />
       </svg>
     )
   },
@@ -464,9 +506,9 @@ const techDockItems: TechDockItem[] = [
     bgColor: "rgba(255, 255, 255, 0.1)",
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <circle cx="12" cy="12" r="10" fill="black"/>
-        <path d="M16 8 L8 16 M16 8 L16 16" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M8 8 C 10 10, 11 12, 12 16" stroke="white" strokeWidth="2" strokeLinecap="round"/>
+        <circle cx="12" cy="12" r="10" fill="black" />
+        <path d="M16 8 L8 16 M16 8 L16 16" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M8 8 C 10 10, 11 12, 12 16" stroke="white" strokeWidth="2" strokeLinecap="round" />
       </svg>
     )
   },
@@ -476,8 +518,8 @@ const techDockItems: TechDockItem[] = [
     bgColor: "rgba(59, 130, 246, 0.1)",
     icon: (
       <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 14.5c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5.67-1.5 1.5-1.5 1.5.67 1.5 1.5zm-1.5-3.5c-.55 0-1-.45-1-1V8c0-.55.45-1 1-1s1 .45 1 1v4c0 .55-.45 1-1 1z" opacity="0.1"/>
-        <path d="M18.8 9.5c-.3-1.1-.9-2.1-1.8-2.9-.8-.7-1.8-1.1-2.9-1.2-1.3-.1-2.6.4-3.5 1.3l-.6.6-.6-.6C8.5 5.8 7.2 5.3 5.9 5.4c-1.1.1-2.1.5-2.9 1.2-.9.8-1.5 1.8-1.8 2.9-.3 1.2-.2 2.5.3 3.6.5 1.1 1.4 2 2.5 2.5 1.1.5 2.4.6 3.6.3l.8-.2.8.2c1.2.3 2.5.2 3.6-.3 1.1-.5 2-1.4 2.5-2.5.5-1.1.6-2.4.3-3.6zM12 13c-.6 0-1-.4-1-1V9c0-.6.4-1 1-1s1 .4 1 1v3c0 .6-.4 1-1 1z"/>
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 14.5c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5.67-1.5 1.5-1.5 1.5.67 1.5 1.5zm-1.5-3.5c-.55 0-1-.45-1-1V8c0-.55.45-1 1-1s1 .45 1 1v4c0 .55-.45 1-1 1z" opacity="0.1" />
+        <path d="M18.8 9.5c-.3-1.1-.9-2.1-1.8-2.9-.8-.7-1.8-1.1-2.9-1.2-1.3-.1-2.6.4-3.5 1.3l-.6.6-.6-.6C8.5 5.8 7.2 5.3 5.9 5.4c-1.1.1-2.1.5-2.9 1.2-.9.8-1.5 1.8-1.8 2.9-.3 1.2-.2 2.5.3 3.6.5 1.1 1.4 2 2.5 2.5 1.1.5 2.4.6 3.6.3l.8-.2.8.2c1.2.3 2.5.2 3.6-.3 1.1-.5 2-1.4 2.5-2.5.5-1.1.6-2.4.3-3.6zM12 13c-.6 0-1-.4-1-1V9c0-.6.4-1 1-1s1 .4 1 1v3c0 .6-.4 1-1 1z" />
       </svg>
     )
   },
@@ -487,12 +529,12 @@ const techDockItems: TechDockItem[] = [
     bgColor: "rgba(244, 63, 94, 0.1)",
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="3" y="3" width="7" height="7"/>
-        <rect x="14" y="3" width="7" height="7"/>
-        <rect x="14" y="14" width="7" height="7"/>
-        <rect x="3" y="14" width="7" height="7"/>
-        <line x1="10" y1="6.5" x2="14" y2="6.5"/>
-        <line x1="6.5" y1="10" x2="6.5" y2="14"/>
+        <rect x="3" y="3" width="7" height="7" />
+        <rect x="14" y="3" width="7" height="7" />
+        <rect x="14" y="14" width="7" height="7" />
+        <rect x="3" y="14" width="7" height="7" />
+        <line x1="10" y1="6.5" x2="14" y2="6.5" />
+        <line x1="6.5" y1="10" x2="6.5" y2="14" />
       </svg>
     )
   },
@@ -502,7 +544,7 @@ const techDockItems: TechDockItem[] = [
     bgColor: "rgba(2, 132, 199, 0.1)",
     icon: (
       <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M13.983 11.078h2.119v-2.006h-2.119v2.006zm-2.737 0h2.119v-2.006h-2.119v2.006zm-2.737 0h2.12v-2.006h-2.12v2.006zm-2.737 0h2.119v-2.006H5.773v2.006zm-.245-2.28h2.119V6.792h-2.119v2.006zm2.737 0h2.12V6.792h-2.12v2.006zm2.737 0h2.119V6.792h-2.119v2.006zm-5.474-2.28h2.119V4.512h-2.119v2.006zM24 10.627c-.224-.174-.6-.327-1.102-.327-.551 0-.939.224-1.163.53-.265.347-.367.755-.367 1.286 0 .571.184.98.51 1.265.326.285.836.428 1.489.428h.633V10.627zm-1.898 3.51c-.653 0-1.183-.184-1.53-.551-.347-.367-.53-.877-.53-1.51 0-.612.183-1.122.53-1.469.347-.347.877-.53 1.53-.53h1.898V8.586H12.392V14.5c0 .388.163.755.449 1.02.285.265.653.408 1.04.408h7.94c.163 0 .326-.041.469-.122l.53-.306-.718-1.347zm-11.428 1.408c.55 0 1.04-.265 1.347-.714.306-.449.449-.98.449-1.53v-5.469H8.489v5.469c0 .55.143 1.08.449 1.53.306.449.797.714 1.347.714zm0-6.326h2.119V7.218h-2.119v2.006z"/>
+        <path d="M13.983 11.078h2.119v-2.006h-2.119v2.006zm-2.737 0h2.119v-2.006h-2.119v2.006zm-2.737 0h2.12v-2.006h-2.12v2.006zm-2.737 0h2.119v-2.006H5.773v2.006zm-.245-2.28h2.119V6.792h-2.119v2.006zm2.737 0h2.12V6.792h-2.12v2.006zm2.737 0h2.119V6.792h-2.119v2.006zm-5.474-2.28h2.119V4.512h-2.119v2.006zM24 10.627c-.224-.174-.6-.327-1.102-.327-.551 0-.939.224-1.163.53-.265.347-.367.755-.367 1.286 0 .571.184.98.51 1.265.326.285.836.428 1.489.428h.633V10.627zm-1.898 3.51c-.653 0-1.183-.184-1.53-.551-.347-.367-.53-.877-.53-1.51 0-.612.183-1.122.53-1.469.347-.347.877-.53 1.53-.53h1.898V8.586H12.392V14.5c0 .388.163.755.449 1.02.285.265.653.408 1.04.408h7.94c.163 0 .326-.041.469-.122l.53-.306-.718-1.347zm-11.428 1.408c.55 0 1.04-.265 1.347-.714.306-.449.449-.98.449-1.53v-5.469H8.489v5.469c0 .55.143 1.08.449 1.53.306.449.797.714 1.347.714zm0-6.326h2.119V7.218h-2.119v2.006z" />
       </svg>
     )
   },
@@ -512,11 +554,11 @@ const techDockItems: TechDockItem[] = [
     bgColor: "rgba(234, 88, 12, 0.1)",
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="18" cy="18" r="3"/>
-        <circle cx="6" cy="6" r="3"/>
-        <circle cx="6" cy="18" r="3"/>
-        <line x1="6" y1="9" x2="6" y2="15"/>
-        <path d="M18 15V9a4 4 0 0 0-4-4h-5"/>
+        <circle cx="18" cy="18" r="3" />
+        <circle cx="6" cy="6" r="3" />
+        <circle cx="6" cy="18" r="3" />
+        <line x1="6" y1="9" x2="6" y2="15" />
+        <path d="M18 15V9a4 4 0 0 0-4-4h-5" />
       </svg>
     )
   },
@@ -526,8 +568,8 @@ const techDockItems: TechDockItem[] = [
     bgColor: "rgba(34, 197, 94, 0.1)",
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
-        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
       </svg>
     )
   }
@@ -538,11 +580,11 @@ const TechStackDock = () => {
 
   return (
     <div className="tech-dock-container">
-      <div 
-        className="flex" 
-        style={{ 
-          alignItems: 'center', 
-          padding: '1.2rem 1.8rem', 
+      <div
+        className="flex"
+        style={{
+          alignItems: 'center',
+          padding: '1.2rem 1.8rem',
           position: 'relative',
           overflow: 'visible'
         }}
@@ -566,7 +608,7 @@ const TechStackDock = () => {
                   width: '74px',
                   height: '74px',
                   borderRadius: '20px',
-                  background: 'rgba(10, 10, 16, 0.95)',
+                  background: 'rgba(15, 22, 38, 0.95)',
                   border: '1.5px solid rgba(255, 255, 255, 0.06)',
                   color: '#ffffff',
                   display: 'flex',
@@ -591,8 +633,8 @@ const TechStackDock = () => {
                 }}
               >
                 {/* Dynamically colored icon container */}
-                <div style={{ 
-                  color: isHovered ? tech.color : '#cbd5e1', 
+                <div style={{
+                  color: isHovered ? tech.color : '#cbd5e1',
                   transition: 'color 0.2s',
                   display: 'flex',
                   alignItems: 'center',
@@ -630,18 +672,18 @@ const TechStackDock = () => {
                     }}
                   >
                     {/* Small Arrow pointing up */}
-                    <div 
-                      style={{ 
-                        position: 'absolute', 
-                        top: '-5px', 
-                        left: '50%', 
-                        transform: 'translateX(-50%) rotate(45deg)', 
-                        width: '8px', 
-                        height: '8px', 
-                        background: '#000000', 
+                    <div
+                      style={{
+                        position: 'absolute',
+                        top: '-5px',
+                        left: '50%',
+                        transform: 'translateX(-50%) rotate(45deg)',
+                        width: '8px',
+                        height: '8px',
+                        background: '#000000',
                         borderLeft: '1px solid rgba(255, 255, 255, 0.08)',
                         borderTop: '1px solid rgba(255, 255, 255, 0.08)',
-                      }} 
+                      }}
                     />
                     {tech.name}
                   </motion.div>
@@ -662,7 +704,7 @@ const initialArticles = [
     category: "AI & E-Commerce",
     readTime: "5 min read",
     desc: "An in-depth architectural breakdown of integrating LlamaIndex, Qdrant Vector database, and Medusa API to serve real-time catalog recommendations with zero hallucination.",
-    color: "#ec4899",
+    color: "#14b8a6",
     image: "/images/rag_chatbot_architecture.png",
     imageAlt: "Zero-Hallucination RAG Chatbot architecture blueprint integrating LlamaIndex, Qdrant and Medusa E-Commerce catalog indexing",
     isExternal: false,
@@ -722,7 +764,7 @@ const initialArticles = [
     category: "AI Swarms & Automation",
     readTime: "6 min read",
     desc: "Designing state machine workflows, persistent context routing, and automatic code remediation pipelines for a 17-agent autonomous SEO swarm.",
-    color: "#a855f7",
+    color: "#f59e0b",
     image: "/images/multi_agent_swarm.png",
     imageAlt: "17-agent autonomous SEO optimization swarm framework loop and supervisor orchestrator flow graph",
     isExternal: false,
@@ -852,7 +894,7 @@ const InteractiveLab = ({ activeIdx, setActiveIdx, openFullModal }: { activeIdx:
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '3rem', marginTop: '2rem', alignItems: 'stretch' }}>
       {/* Left side timeline select list */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.2rem' }}>
-        <h4 style={{ fontSize: '0.8rem', fontWeight: 800, color: '#71717a', textTransform: 'uppercase', letterSpacing: '1.5px', marginBottom: '0.5rem' }}>
+        <h4 style={{ fontSize: '0.8rem', fontWeight: 800, color: '#64748b', textTransform: 'uppercase', letterSpacing: '1.5px', marginBottom: '0.5rem' }}>
           Interactive Case Studies
         </h4>
         {initialArticles.map((art, idx) => {
@@ -883,7 +925,7 @@ const InteractiveLab = ({ activeIdx, setActiveIdx, openFullModal }: { activeIdx:
             >
               {/* Left active colored line indicator */}
               <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: '4px', background: isActive ? art.color : 'transparent' }} />
-              
+
               {/* Interactive Pulse Ring */}
               <div style={{ position: 'relative', width: '40px', height: '40px', borderRadius: '50%', background: 'rgba(255,255,255,0.02)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, border: '1px solid rgba(255,255,255,0.06)' }}>
                 {isActive && (
@@ -899,7 +941,7 @@ const InteractiveLab = ({ activeIdx, setActiveIdx, openFullModal }: { activeIdx:
               <div style={{ flex: 1 }}>
                 <div className="flex" style={{ gap: '0.6rem', alignItems: 'center', marginBottom: '0.3rem' }}>
                   <span style={{ fontSize: '0.75rem', fontWeight: 800, color: art.color, textTransform: 'uppercase' }}>{art.category}</span>
-                  <span style={{ fontSize: '0.75rem', color: '#71717a' }}>{art.readTime}</span>
+                  <span style={{ fontSize: '0.75rem', color: '#64748b' }}>{art.readTime}</span>
                 </div>
                 <h4 style={{ fontSize: '1rem', fontWeight: 800, color: '#ffffff', margin: 0, lineHeight: 1.3 }}>{art.title}</h4>
               </div>
@@ -909,7 +951,7 @@ const InteractiveLab = ({ activeIdx, setActiveIdx, openFullModal }: { activeIdx:
 
         <div style={{ background: 'rgba(255,255,255,0.01)', border: '1px solid rgba(255,255,255,0.03)', padding: '1.8rem', borderRadius: '24px', marginTop: '1rem' }}>
           <h4 style={{ fontWeight: 800, color: '#ffffff', fontSize: '0.9rem', marginBottom: '0.6rem' }}>🔬 About Tirth's Research Lab</h4>
-          <p style={{ color: '#71717a', fontSize: '0.85rem', lineHeight: 1.5, margin: 0 }}>
+          <p style={{ color: '#64748b', fontSize: '0.85rem', lineHeight: 1.5, margin: 0 }}>
             Select any pipeline index node above to run dynamic interactive simulations of advanced production systems. Under details, view exact architectural parameters.
           </p>
         </div>
@@ -918,7 +960,7 @@ const InteractiveLab = ({ activeIdx, setActiveIdx, openFullModal }: { activeIdx:
       {/* Right side simulation panel card */}
       <div style={{ gridColumn: 'span 2', display: 'flex', flexDirection: 'column' }}>
         <div style={{
-          background: 'rgba(9, 9, 14, 0.85)',
+          background: 'rgba(14, 20, 35, 0.85)',
           border: `1.5px solid ${activeArticle.color}30`,
           boxShadow: `0 30px 60px rgba(0,0,0,0.85), 0 0 50px ${activeArticle.color}0e`,
           borderRadius: '24px',
@@ -934,14 +976,14 @@ const InteractiveLab = ({ activeIdx, setActiveIdx, openFullModal }: { activeIdx:
               <span style={{ display: 'inline-block', width: '8px', height: '8px', borderRadius: '50%', background: activeArticle.color }} />
               <span style={{ fontSize: '0.85rem', fontWeight: 800, color: '#ffffff', letterSpacing: '0.5px' }}>SYSTEM DEPLOYMENT AUDITOR</span>
             </div>
-            
+
             {/* Simulation / Architectural Details Tabs */}
             <div style={{ display: 'flex', background: 'rgba(0,0,0,0.4)', padding: '0.2rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
               <button
                 onClick={() => setActiveTab("sim")}
                 style={{
                   background: activeTab === "sim" ? activeArticle.color : 'transparent',
-                  color: activeTab === "sim" ? '#ffffff' : '#a1a1aa',
+                  color: activeTab === "sim" ? '#ffffff' : '#94a3b8',
                   border: 'none',
                   padding: '0.4rem 1rem',
                   borderRadius: '8px',
@@ -957,7 +999,7 @@ const InteractiveLab = ({ activeIdx, setActiveIdx, openFullModal }: { activeIdx:
                 onClick={() => setActiveTab("details")}
                 style={{
                   background: activeTab === "details" ? activeArticle.color : 'transparent',
-                  color: activeTab === "details" ? '#ffffff' : '#a1a1aa',
+                  color: activeTab === "details" ? '#ffffff' : '#94a3b8',
                   border: 'none',
                   padding: '0.4rem 1rem',
                   borderRadius: '8px',
@@ -973,16 +1015,16 @@ const InteractiveLab = ({ activeIdx, setActiveIdx, openFullModal }: { activeIdx:
           </div>
 
           <div style={{ padding: '2.5rem', flex: 1, display: 'flex', flexDirection: 'column' }}>
-            
+
             {activeTab === "sim" ? (
               <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
-                
+
                 {/* RAG Simulator */}
                 {activeIdx === 0 && (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', flex: 1 }}>
                     <div style={{ borderBottom: '1px solid rgba(255,255,255,0.04)', paddingBottom: '1rem' }}>
                       <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#ffffff', marginBottom: '0.5rem' }}>Interactive RAG Inventory recommendations</h3>
-                      <p style={{ color: '#71717a', fontSize: '0.85rem', margin: 0 }}>
+                      <p style={{ color: '#64748b', fontSize: '0.85rem', margin: 0 }}>
                         Click a pre-compiled sample query to watch our vector index query the database, audit live warehouse stock via Medusa API, and generate grounded answers.
                       </p>
                     </div>
@@ -995,7 +1037,7 @@ const InteractiveLab = ({ activeIdx, setActiveIdx, openFullModal }: { activeIdx:
                         style={{
                           background: 'rgba(255,255,255,0.03)',
                           border: '1px solid rgba(255,255,255,0.06)',
-                          color: '#e4e4e7',
+                          color: '#e2e8f0',
                           padding: '0.6rem 1rem',
                           borderRadius: '10px',
                           fontSize: '0.85rem',
@@ -1014,7 +1056,7 @@ const InteractiveLab = ({ activeIdx, setActiveIdx, openFullModal }: { activeIdx:
                         style={{
                           background: 'rgba(255,255,255,0.03)',
                           border: '1px solid rgba(255,255,255,0.06)',
-                          color: '#e4e4e7',
+                          color: '#e2e8f0',
                           padding: '0.6rem 1rem',
                           borderRadius: '10px',
                           fontSize: '0.85rem',
@@ -1033,7 +1075,7 @@ const InteractiveLab = ({ activeIdx, setActiveIdx, openFullModal }: { activeIdx:
                         style={{
                           background: 'rgba(255,255,255,0.03)',
                           border: '1px solid rgba(255,255,255,0.06)',
-                          color: '#e4e4e7',
+                          color: '#e2e8f0',
                           padding: '0.6rem 1rem',
                           borderRadius: '10px',
                           fontSize: '0.85rem',
@@ -1051,8 +1093,8 @@ const InteractiveLab = ({ activeIdx, setActiveIdx, openFullModal }: { activeIdx:
                     {/* Split View: Telemetry logs & generated output */}
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '1.5rem', flex: 1 }}>
                       {/* Telemetry log shell */}
-                      <div ref={ragContainerRef} style={{ background: '#020204', border: '1px solid rgba(255,255,255,0.04)', borderRadius: '12px', padding: '1.2rem', fontFamily: 'var(--font-mono)', fontSize: '0.8rem', display: 'flex', flexDirection: 'column', height: '220px', overflowY: 'auto' }}>
-                        <div style={{ color: '#71717a', borderBottom: '1px solid rgba(255,255,255,0.04)', paddingBottom: '0.4rem', marginBottom: '0.6rem', fontWeight: 800 }}>
+                      <div ref={ragContainerRef} style={{ background: '#070b14', border: '1px solid rgba(255,255,255,0.04)', borderRadius: '12px', padding: '1.2rem', fontFamily: 'var(--font-mono)', fontSize: '0.8rem', display: 'flex', flexDirection: 'column', height: '220px', overflowY: 'auto' }}>
+                        <div style={{ color: '#64748b', borderBottom: '1px solid rgba(255,255,255,0.04)', paddingBottom: '0.4rem', marginBottom: '0.6rem', fontWeight: 800 }}>
                           SYSTEM AGENT TELEMETRY LOGS
                         </div>
                         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
@@ -1060,7 +1102,7 @@ const InteractiveLab = ({ activeIdx, setActiveIdx, openFullModal }: { activeIdx:
                             <div style={{ color: '#4b5563', fontStyle: 'italic' }}>System idle. Trigger a recommendation query...</div>
                           )}
                           {ragLogs.map((log, lIdx) => (
-                            <div key={lIdx} style={{ color: (log && log.startsWith('✅')) ? '#10b981' : (log && log.startsWith('⚡')) ? activeArticle.color : '#a1a1aa', lineHeight: 1.4 }}>
+                            <div key={lIdx} style={{ color: (log && log.startsWith('✅')) ? '#10b981' : (log && log.startsWith('⚡')) ? activeArticle.color : '#94a3b8', lineHeight: 1.4 }}>
                               {log}
                             </div>
                           ))}
@@ -1069,12 +1111,12 @@ const InteractiveLab = ({ activeIdx, setActiveIdx, openFullModal }: { activeIdx:
 
                       {/* grounded response bubble */}
                       <div style={{ background: 'rgba(255,255,255,0.01)', border: `1px solid ${activeArticle.color}15`, borderRadius: '12px', padding: '1.2rem', display: 'flex', flexDirection: 'column', height: '220px' }}>
-                        <div style={{ color: '#71717a', borderBottom: '1px solid rgba(255,255,255,0.04)', paddingBottom: '0.4rem', marginBottom: '0.8rem', fontSize: '0.8rem', fontWeight: 800, letterSpacing: '0.5px' }}>
+                        <div style={{ color: '#64748b', borderBottom: '1px solid rgba(255,255,255,0.04)', paddingBottom: '0.4rem', marginBottom: '0.8rem', fontSize: '0.8rem', fontWeight: 800, letterSpacing: '0.5px' }}>
                           VERIFIED GROUNDED CATALOG RESPONSE
                         </div>
                         <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', overflowY: 'auto' }}>
                           {ragStatus === "idle" && (
-                            <div style={{ color: '#71717a', fontSize: '0.9rem', fontStyle: 'italic', textAlign: 'center' }}>
+                            <div style={{ color: '#64748b', fontSize: '0.9rem', fontStyle: 'italic', textAlign: 'center' }}>
                               Waiting for query semantic processing...
                             </div>
                           )}
@@ -1085,14 +1127,14 @@ const InteractiveLab = ({ activeIdx, setActiveIdx, openFullModal }: { activeIdx:
                                 transition={{ repeat: Infinity, duration: 1, ease: 'linear' }}
                                 style={{ width: '24px', height: '24px', borderRadius: '50%', border: `2px solid ${activeArticle.color}`, borderTopColor: 'transparent' }}
                               />
-                              <span style={{ color: '#a1a1aa', fontSize: '0.85rem' }}>Synthesizing knowledge...</span>
+                              <span style={{ color: '#94a3b8', fontSize: '0.85rem' }}>Synthesizing knowledge...</span>
                             </div>
                           )}
                           {ragStatus === "done" && (
                             <motion.p
                               initial={{ opacity: 0, y: 5 }}
                               animate={{ opacity: 1, y: 0 }}
-                              style={{ color: '#e4e4e7', fontSize: '0.87rem', lineHeight: 1.6, margin: 0, textAlign: 'left', alignSelf: 'start' }}
+                              style={{ color: '#e2e8f0', fontSize: '0.87rem', lineHeight: 1.6, margin: 0, textAlign: 'left', alignSelf: 'start' }}
                             >
                               {ragAnswer}
                             </motion.p>
@@ -1109,7 +1151,7 @@ const InteractiveLab = ({ activeIdx, setActiveIdx, openFullModal }: { activeIdx:
                     <div style={{ borderBottom: '1px solid rgba(255,255,255,0.04)', paddingBottom: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'start', flexWrap: 'wrap', gap: '1rem' }}>
                       <div>
                         <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#ffffff', marginBottom: '0.5rem' }}>Interactive Stock Trend Predictor</h3>
-                        <p style={{ color: '#71717a', fontSize: '0.85rem', margin: 0 }}>
+                        <p style={{ color: '#64748b', fontSize: '0.85rem', margin: 0 }}>
                           Toggle between Classical ARIMA statistics and Recurrent neural LSTM networks to watch forecasting accuracy converge.
                         </p>
                       </div>
@@ -1120,7 +1162,7 @@ const InteractiveLab = ({ activeIdx, setActiveIdx, openFullModal }: { activeIdx:
                           onClick={() => setTimeModel("arima")}
                           style={{
                             background: timeModel === "arima" ? activeArticle.color : 'transparent',
-                            color: timeModel === "arima" ? '#ffffff' : '#a1a1aa',
+                            color: timeModel === "arima" ? '#ffffff' : '#94a3b8',
                             border: 'none',
                             padding: '0.4rem 1rem',
                             borderRadius: '8px',
@@ -1135,7 +1177,7 @@ const InteractiveLab = ({ activeIdx, setActiveIdx, openFullModal }: { activeIdx:
                           onClick={() => setTimeModel("lstm")}
                           style={{
                             background: timeModel === "lstm" ? activeArticle.color : 'transparent',
-                            color: timeModel === "lstm" ? '#ffffff' : '#a1a1aa',
+                            color: timeModel === "lstm" ? '#ffffff' : '#94a3b8',
                             border: 'none',
                             padding: '0.4rem 1rem',
                             borderRadius: '8px',
@@ -1150,8 +1192,8 @@ const InteractiveLab = ({ activeIdx, setActiveIdx, openFullModal }: { activeIdx:
                     </div>
 
                     {/* forecasting visualizer SVG Canvas */}
-                    <div style={{ background: '#020204', border: '1px solid rgba(255,255,255,0.04)', borderRadius: '12px', padding: '1.5rem', flex: 1, display: 'flex', flexDirection: 'column', minHeight: '200px' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.8rem', fontSize: '0.75rem', color: '#71717a' }}>
+                    <div style={{ background: '#070b14', border: '1px solid rgba(255,255,255,0.04)', borderRadius: '12px', padding: '1.5rem', flex: 1, display: 'flex', flexDirection: 'column', minHeight: '200px' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.8rem', fontSize: '0.75rem', color: '#64748b' }}>
                         <span>MODEL HORIZON FORECAST (30 DAYS)</span>
                         <span style={{ color: activeArticle.color, fontWeight: 800 }}>
                           {timeModel === "arima" ? "ARIMA (1, 1, 1) Linear Trend" : "LSTM Deep Recurrent Sequence Fit"}
@@ -1170,12 +1212,12 @@ const InteractiveLab = ({ activeIdx, setActiveIdx, openFullModal }: { activeIdx:
                           <path
                             d="M 0 100 Q 40 85, 80 95 T 160 80 T 240 85 T 320 60 L 320 60"
                             fill="none"
-                            stroke="#71717a"
+                            stroke="#64748b"
                             strokeWidth="2"
                           />
-                          <text x="5" y="115" fill="#71717a" fontSize="8" fontFamily="var(--font-mono)">Historical Sequence</text>
+                          <text x="5" y="115" fill="#64748b" fontSize="8" fontFamily="var(--font-mono)">Historical Sequence</text>
                           <line x1="320" y1="0" x2="320" y2="120" stroke="rgba(255,255,255,0.08)" strokeWidth="1.5" strokeDasharray="3 3" />
-                          <text x="325" y="15" fill="#a1a1aa" fontSize="7" fontFamily="var(--font-mono)">Forecast Boundary</text>
+                          <text x="325" y="15" fill="#94a3b8" fontSize="7" fontFamily="var(--font-mono)">Forecast Boundary</text>
 
                           {/* Conditional Forecast Path */}
                           {timeModel === "arima" ? (
@@ -1212,19 +1254,19 @@ const InteractiveLab = ({ activeIdx, setActiveIdx, openFullModal }: { activeIdx:
                     {/* Stats comparison bar */}
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '1rem' }}>
                       <div style={{ background: 'rgba(255,255,255,0.01)', border: '1px solid rgba(255,255,255,0.03)', padding: '1rem', borderRadius: '12px' }}>
-                        <div style={{ color: '#71717a', fontSize: '0.75rem', marginBottom: '0.2rem' }}>VALIDATION LOSS (MSE)</div>
+                        <div style={{ color: '#64748b', fontSize: '0.75rem', marginBottom: '0.2rem' }}>VALIDATION LOSS (MSE)</div>
                         <div style={{ color: timeModel === 'lstm' ? '#10b981' : '#ffffff', fontWeight: 800, fontSize: '1.1rem' }}>
                           {timeModel === 'lstm' ? "0.002 (Minimal)" : "0.014 (Standard)"}
                         </div>
                       </div>
                       <div style={{ background: 'rgba(255,255,255,0.01)', border: '1px solid rgba(255,255,255,0.03)', padding: '1rem', borderRadius: '12px' }}>
-                        <div style={{ color: '#71717a', fontSize: '0.75rem', marginBottom: '0.2rem' }}>FORECAST INTENT</div>
+                        <div style={{ color: '#64748b', fontSize: '0.75rem', marginBottom: '0.2rem' }}>FORECAST INTENT</div>
                         <div style={{ color: '#ffffff', fontWeight: 800, fontSize: '1.1rem' }}>
                           {timeModel === 'lstm' ? "Non-Linear Trend" : "Short-Horizon Trend"}
                         </div>
                       </div>
                       <div style={{ background: 'rgba(255,255,255,0.01)', border: '1px solid rgba(255,255,255,0.03)', padding: '1rem', borderRadius: '12px' }}>
-                        <div style={{ color: '#71717a', fontSize: '0.75rem', marginBottom: '0.2rem' }}>COMPUTATIONAL RUNTIME</div>
+                        <div style={{ color: '#64748b', fontSize: '0.75rem', marginBottom: '0.2rem' }}>COMPUTATIONAL RUNTIME</div>
                         <div style={{ color: '#ffffff', fontWeight: 800, fontSize: '1.1rem' }}>
                           {timeModel === 'lstm' ? "180ms Train/Epoch" : "12ms LinearFit"}
                         </div>
@@ -1239,7 +1281,7 @@ const InteractiveLab = ({ activeIdx, setActiveIdx, openFullModal }: { activeIdx:
                     <div style={{ borderBottom: '1px solid rgba(255,255,255,0.04)', paddingBottom: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
                       <div>
                         <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#ffffff', marginBottom: '0.5rem' }}>17-Agent Swarm Orchestration Gateway</h3>
-                        <p style={{ color: '#71717a', fontSize: '0.85rem', margin: 0 }}>
+                        <p style={{ color: '#64748b', fontSize: '0.85rem', margin: 0 }}>
                           Dispatch the Supervisor to trigger semantic SEO audits, metadata repairs, and self-healing GitHub fixers.
                         </p>
                       </div>
@@ -1267,7 +1309,7 @@ const InteractiveLab = ({ activeIdx, setActiveIdx, openFullModal }: { activeIdx:
 
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '1.5rem', flex: 1 }}>
                       {/* Interactive Agent Swarm stack visualizer */}
-                      <div style={{ background: '#020204', border: '1px solid rgba(255,255,255,0.04)', borderRadius: '12px', padding: '1.2rem', display: 'flex', flexDirection: 'column', justifyContent: 'center', height: '240px' }}>
+                      <div style={{ background: '#070b14', border: '1px solid rgba(255,255,255,0.04)', borderRadius: '12px', padding: '1.2rem', display: 'flex', flexDirection: 'column', justifyContent: 'center', height: '240px' }}>
                         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '0.45rem', justifyContent: 'center' }}>
                           {[
                             { name: "Supervisor", label: "🤖 Supervisor Coordinator" },
@@ -1303,7 +1345,7 @@ const InteractiveLab = ({ activeIdx, setActiveIdx, openFullModal }: { activeIdx:
                                 <span style={{
                                   fontSize: '0.78rem',
                                   fontWeight: 700,
-                                  color: isNodeActive ? '#ffffff' : '#71717a'
+                                  color: isNodeActive ? '#ffffff' : '#64748b'
                                 }}>
                                   {node.label}
                                 </span>
@@ -1319,8 +1361,8 @@ const InteractiveLab = ({ activeIdx, setActiveIdx, openFullModal }: { activeIdx:
                       </div>
 
                       {/* Swarm Event Terminal logs */}
-                      <div style={{ background: '#020204', border: '1px solid rgba(255,255,255,0.04)', borderRadius: '12px', padding: '1.2rem', fontFamily: 'var(--font-mono)', fontSize: '0.8rem', display: 'flex', flexDirection: 'column', height: '240px', overflowY: 'auto' }}>
-                        <div style={{ color: '#71717a', borderBottom: '1px solid rgba(255,255,255,0.04)', paddingBottom: '0.4rem', marginBottom: '0.6rem', fontWeight: 800 }}>
+                      <div style={{ background: '#070b14', border: '1px solid rgba(255,255,255,0.04)', borderRadius: '12px', padding: '1.2rem', fontFamily: 'var(--font-mono)', fontSize: '0.8rem', display: 'flex', flexDirection: 'column', height: '240px', overflowY: 'auto' }}>
+                        <div style={{ color: '#64748b', borderBottom: '1px solid rgba(255,255,255,0.04)', paddingBottom: '0.4rem', marginBottom: '0.6rem', fontWeight: 800 }}>
                           DISPATCHED SWARM OPERATION DECK
                         </div>
                         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
@@ -1328,7 +1370,7 @@ const InteractiveLab = ({ activeIdx, setActiveIdx, openFullModal }: { activeIdx:
                             <div style={{ color: '#4b5563', fontStyle: 'italic' }}>Supervisor offline. Dispatch swarm above...</div>
                           )}
                           {swarmLogs.map((log, lIdx) => (
-                            <div key={lIdx} style={{ color: log.includes('⚠️') ? '#f59e0b' : log.includes('✨') ? '#10b981' : '#a1a1aa', lineHeight: 1.4 }}>
+                            <div key={lIdx} style={{ color: log.includes('⚠️') ? '#f59e0b' : log.includes('✨') ? '#10b981' : '#94a3b8', lineHeight: 1.4 }}>
                               {log}
                             </div>
                           ))}
@@ -1341,18 +1383,18 @@ const InteractiveLab = ({ activeIdx, setActiveIdx, openFullModal }: { activeIdx:
               </div>
             ) : (
               // Architectural Tab
-              <div style={{ flex: 1, color: '#e4e4e7', fontSize: '0.95rem', lineHeight: 1.7, display: 'flex', flexDirection: 'column', gap: '1.5rem', maxHeight: '350px', overflowY: 'auto', paddingRight: '0.5rem' }}>
+              <div style={{ flex: 1, color: '#e2e8f0', fontSize: '0.95rem', lineHeight: 1.7, display: 'flex', flexDirection: 'column', gap: '1.5rem', maxHeight: '350px', overflowY: 'auto', paddingRight: '0.5rem' }}>
                 <div style={{ borderBottom: `2px solid ${activeArticle.color}25`, paddingBottom: '1rem' }}>
                   <span style={{ fontSize: '0.75rem', fontWeight: 800, color: activeArticle.color, background: `${activeArticle.color}10`, padding: '0.3rem 0.6rem', borderRadius: '6px', border: `1px solid ${activeArticle.color}20` }}>
                     {activeArticle.complexity}
                   </span>
                   <h3 style={{ fontSize: '1.35rem', fontWeight: 900, color: '#ffffff', marginTop: '0.6rem', marginBottom: '0.3rem' }}>{activeArticle.title}</h3>
-                  <p style={{ color: '#a1a1aa', fontSize: '0.85rem', margin: 0 }}>Indexed and ground via {activeArticle.framework}</p>
+                  <p style={{ color: '#94a3b8', fontSize: '0.85rem', margin: 0 }}>Indexed and ground via {activeArticle.framework}</p>
                 </div>
 
                 <div style={{ background: 'rgba(255,255,255,0.01)', borderLeft: `3px solid ${activeArticle.color}`, padding: '1rem 1.4rem', borderRadius: '8px' }}>
                   <h4 style={{ margin: '0 0 0.3rem 0', fontWeight: 800, color: '#ffffff', fontSize: '0.9rem' }}>💡 Architectural Takeaway</h4>
-                  <p style={{ margin: 0, fontSize: '0.85rem', color: '#b4b4bb', lineHeight: 1.5 }}>{activeArticle.takeaway}</p>
+                  <p style={{ margin: 0, fontSize: '0.85rem', color: '#cbd5e1', lineHeight: 1.5 }}>{activeArticle.takeaway}</p>
                 </div>
 
                 {activeArticle.sections && activeArticle.sections.map((sec: any, sIdx: number) => (
@@ -1361,7 +1403,7 @@ const InteractiveLab = ({ activeIdx, setActiveIdx, openFullModal }: { activeIdx:
                       <span style={{ display: 'inline-block', width: '3px', height: '12px', borderRadius: '1.5px', background: activeArticle.color }} />
                       {sec.heading}
                     </h4>
-                    <p style={{ color: '#a1a1aa', fontSize: '0.85rem', margin: 0, lineHeight: 1.6 }}>{sec.text}</p>
+                    <p style={{ color: '#94a3b8', fontSize: '0.85rem', margin: 0, lineHeight: 1.6 }}>{sec.text}</p>
                   </div>
                 ))}
               </div>
@@ -1371,7 +1413,7 @@ const InteractiveLab = ({ activeIdx, setActiveIdx, openFullModal }: { activeIdx:
             <div style={{ borderTop: '1px solid rgba(255,255,255,0.04)', paddingTop: '1.5rem', marginTop: 'auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
                 {activeArticle.techStack && activeArticle.techStack.map((tech: string) => (
-                  <span key={tech} style={{ fontSize: '0.7rem', color: '#a1a1aa', background: 'rgba(255,255,255,0.02)', padding: '0.2rem 0.5rem', borderRadius: '4px', border: '1px solid rgba(255,255,255,0.04)' }}>
+                  <span key={tech} style={{ fontSize: '0.7rem', color: '#94a3b8', background: 'rgba(255,255,255,0.02)', padding: '0.2rem 0.5rem', borderRadius: '4px', border: '1px solid rgba(255,255,255,0.04)' }}>
                     {tech}
                   </span>
                 ))}
@@ -1421,7 +1463,7 @@ const faqItems = [
     id: "agentic-ai",
     question: "What exactly is an 'AI Orchestrator' or 'Agentic AI Developer'?",
     category: "Agentic AI",
-    color: "#6366f1",
+    color: "#3b82f6",
     answer: "Unlike traditional software developers who write static linear code, I design autonomous agent workflows. These systems allow AI models to dynamically plan, reason, audit, and use external tools (like vector databases, APIs, and CLI environments) to solve complex workflows autonomously (like my 17-agent Hermes Swarm).",
     agentLogs: [
       "🤖 [CONNECT] Core gateway connected. Sector parsed: AGENTIC_AI",
@@ -1434,7 +1476,7 @@ const faqItems = [
     id: "rag-models",
     question: "How do you guarantee your RAG models don't hallucinate catalog items?",
     category: "RAG & Vector Search",
-    color: "#ec4899",
+    color: "#14b8a6",
     answer: "I implement custom real-time adversarial validation layers. Any candidate product node retrieved from the vector store (e.g., Qdrant) is instantly audited against live storefront databases (e.g., Medusa API) to verify actual stock levels and pricing before the LLM synthesizes the final response, ensuring a 0% recommendation error rate.",
     agentLogs: [
       "🤖 [CONNECT] Core gateway connected. Sector parsed: RAG_VECTOR",
@@ -1447,7 +1489,7 @@ const faqItems = [
     id: "tech-stack",
     question: "What does your core technical arsenal look like?",
     category: "Technical Stack",
-    color: "#06b6d4",
+    color: "#0ea5e9",
     answer: "My primary stack includes LlamaIndex and LangChain for agent orchestration, Qdrant and PostgreSQL (pgvector) for semantic embeddings, Python (FastAPI / Flask) for low-latency backend systems, and Next.js / TypeScript for premium high-fidelity user experiences.",
     agentLogs: [
       "🤖 [CONNECT] Core gateway connected. Sector parsed: TECH_STACK",
@@ -1460,7 +1502,7 @@ const faqItems = [
     id: "voice-integration",
     question: "Can you integrate voice interfaces into standard web portals?",
     category: "Integrations",
-    color: "#a855f7",
+    color: "#f59e0b",
     answer: "Yes. I design custom, low-latency audio capture pipelines using PyAudio and speech-to-text models that allow spoken natural language triggers to drive complex backend commands and actions in real-time.",
     agentLogs: [
       "🤖 [CONNECT] Core gateway connected. Sector parsed: ACOUSTIC_CORE",
@@ -1471,10 +1513,10 @@ const faqItems = [
   },
   {
     id: "roles-availability",
-    question: "Are you open to full-time remote roles or freelance consulting?",
+    question: "Are you available for collaborations or freelance work?",
     category: "Availability",
     color: "#10b981",
-    answer: "Absolutely. I am actively exploring full-time Software Engineer / AI Engineer opportunities globally. I am highly comfortable working asynchronously across different time zones.",
+    answer: "I currently work full-time as a Jr. AI/ML Developer at iBoon Technology. I'm always happy to connect about interesting AI/ML problems, collaborations or select freelance work, and I'm comfortable working asynchronously across time zones.",
     agentLogs: [
       "🤖 [CONNECT] Core gateway connected. Sector parsed: SCHEDULER",
       "📅 [CHECK] Scanning global timezone calendars for Technical / AI engineering contracts...",
@@ -1497,13 +1539,13 @@ export default function Home() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [terminalTab, setTerminalTab] = useState<'visual' | 'cli'>('visual');
   const [activeAgentNode, setActiveAgentNode] = useState<string>('orchestrator');
-  
+
   const [terminalHistory, setTerminalHistory] = useState<Array<{ type: 'input' | 'output' | 'success' | 'error'; text: string }>>([
     { type: 'output', text: 'Welcome to Tirth Patel OS v1.0.0.' },
     { type: 'output', text: 'Type "help" to see all available commands.' }
   ]);
   const [terminalInput, setTerminalInput] = useState('');
-  
+
   // Project View States
   const [projectViewMode, setProjectViewMode] = useState<'deck' | 'grid'>('deck');
   const [selectedDeckIndex, setSelectedDeckIndex] = useState(0);
@@ -1511,13 +1553,14 @@ export default function Home() {
   const [isDeckHovered, setIsDeckHovered] = useState(false);
 
   const activeDeckIndex = hoveredDeckIndex !== null ? hoveredDeckIndex : selectedDeckIndex;
-  const projectColors = useMemo(() => ["#6366f1", "#06b6d4", "#ec4899", "#a855f7", "#10b981"], []);
+  const projectColors = useMemo(() => ["#3b82f6", "#0ea5e9", "#14b8a6", "#f59e0b", "#10b981"], []);
   const selectedDeckProject = useMemo(() => projectsData[activeDeckIndex] || projectsData[0], [activeDeckIndex]);
   const selectedDeckProjectColor = useMemo(() => projectColors[activeDeckIndex % projectColors.length], [activeDeckIndex, projectColors]);
-  
+
   // Contact Form State
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [formData, setFormData] = useState({ name: '', email: '', message: '', company: '' });
   const [formStatus, setFormStatus] = useState<'idle' | 'sending' | 'success'>('idle');
+  const [formError, setFormError] = useState<string>('');
   const [selectedArticle, setSelectedArticle] = useState<any | null>(null);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
@@ -1531,7 +1574,7 @@ export default function Home() {
         if (!response.ok) return;
         const data = await response.json();
         if (data && Array.isArray(data) && data.length > 0) {
-          const colors = ["#ec4899", "#38bdf8", "#a855f7", "#10b981"];
+          const colors = ["#14b8a6", "#38bdf8", "#f59e0b", "#10b981"];
           const fetched = data.map((item: any, idx: number) => ({
             title: item.title,
             category: item.tag_list && item.tag_list.length > 0 ? item.tag_list[0].toUpperCase() : "DEV.TO",
@@ -1694,7 +1737,7 @@ export default function Home() {
 
     let currentLogIndex = 0;
     const logs = item.agentLogs;
-    
+
     const timer = setInterval(() => {
       if (currentLogIndex < logs.length) {
         setFaqTerminalLogs((prev) => [...prev, logs[currentLogIndex]]);
@@ -1812,9 +1855,10 @@ export default function Home() {
             { type: 'success', text: '  - Code Languages: Python (Pandas, NumPy, Seaborn), SQL, TypeScript' },
             { type: 'success', text: '  - Database & Web: PostgreSQL, MySQL, FastAPI, Flask, Next.js, React' }
           );
-        } else if (query.includes('experience') || query.includes('intern') || query.includes('job') || query.includes('special character') || query.includes('zidio')) {
+        } else if (query.includes('experience') || query.includes('intern') || query.includes('job') || query.includes('special character') || query.includes('zidio') || query.includes('iboon')) {
           newHistory.push(
             { type: 'output', text: '💼 Professional Timeline Highlights:' },
+            { type: 'success', text: '  - Jr. AI/ML Developer at iBoon Technology (Jul 2026 – Present): LLM apps, RAG & agents.' },
             { type: 'success', text: '  - AI/ML Intern at The Special Character: Developed RAG retrieval in pgvector.' },
             { type: 'success', text: '  - Data Science Trainee at Zidio Development: Analytics visualizer.' },
             { type: 'output', text: '(Scroll down to the timeline section to view location, dates, and CGPA!)' }
@@ -1854,30 +1898,55 @@ export default function Home() {
 
   const handleContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) return;
+    if (formStatus === 'sending') return;
+    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+      setFormError('Please fill in your name, email and message.');
+      return;
+    }
 
+    setFormError('');
     setFormStatus('sending');
     try {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 20000);
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
+        signal: controller.signal,
       });
+      clearTimeout(timeout);
 
-      const result = await response.json();
+      const result = await response.json().catch(() => ({}));
 
       if (response.ok && result.success) {
         setFormStatus('success');
-        setFormData({ name: '', email: '', message: '' });
-        setTimeout(() => setFormStatus('idle'), 6000);
+        setFormData({ name: '', email: '', message: '', company: '' });
+        setTimeout(() => setFormStatus('idle'), 8000);
       } else {
-        alert(result.error || "Failed to dispatch message. Please try again or email directly!");
+        setFormError(result.error || "Your message couldn't be sent. Please try again or email me directly.");
         setFormStatus('idle');
       }
     } catch (err) {
       console.error("Form submission error:", err);
-      alert("A network error occurred. Please verify your connection or email directly!");
+      setFormError("Network error: the message wasn't sent. Please check your connection or email me directly.");
       setFormStatus('idle');
+    }
+  };
+
+  // Opens a pre-filled email: Gmail web composer on desktop, the native mail app on phones.
+  const openDirectEmail = () => {
+    const to = 'tirth.p.patel143@gmail.com';
+    const subject = formData.name ? `Inquiry from ${formData.name} (Portfolio)` : 'Inquiry from your portfolio';
+    const body = `${formData.message || 'Hi Tirth,\n\n'}${formData.name || formData.email ? `\n\n---\n${formData.name}${formData.email ? ` <${formData.email}>` : ''}` : ''}`;
+    const isMobile = typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+    if (isMobile) {
+      window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    } else {
+      const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const win = window.open(gmail, '_blank', 'noopener,noreferrer');
+      // Popup blocked: fall back to the default mail client.
+      if (!win) window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     }
   };
 
@@ -1898,12 +1967,12 @@ export default function Home() {
             </span>
           </div>
           <div className="flex nav-links" style={{ gap: '2rem', alignItems: 'center' }}>
-            <a href="#about" title="Go to About Tirth Patel section" style={{ fontWeight: 500, fontSize: '0.95rem', color: '#a1a1aa', transition: 'color 0.3s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#00f0ff'} onMouseLeave={(e) => e.currentTarget.style.color = '#a1a1aa'}>About</a>
-            <a href="#projects" title="View Tirth Patel's software projects portfolio" style={{ fontWeight: 500, fontSize: '0.95rem', color: '#a1a1aa', transition: 'color 0.3s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#00f0ff'} onMouseLeave={(e) => e.currentTarget.style.color = '#a1a1aa'}>Projects</a>
-            <a href="#skills" title="Inspect Tirth Patel's technical arsenal and skills stack" style={{ fontWeight: 500, fontSize: '0.95rem', color: '#a1a1aa', transition: 'color 0.3s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#00f0ff'} onMouseLeave={(e) => e.currentTarget.style.color = '#a1a1aa'}>Skills</a>
-            <a href="#timeline" title="View Tirth Patel's professional work experience and academic timeline" style={{ fontWeight: 500, fontSize: '0.95rem', color: '#a1a1aa', transition: 'color 0.3s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#00f0ff'} onMouseLeave={(e) => e.currentTarget.style.color = '#a1a1aa'}>Experience</a>
-            <a href="#articles" title="Read Tirth Patel's technical writing and blog insights" style={{ fontWeight: 500, fontSize: '0.95rem', color: '#a1a1aa', transition: 'color 0.3s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#00f0ff'} onMouseLeave={(e) => e.currentTarget.style.color = '#a1a1aa'}>Articles</a>
-            <a href="#faq" title="Read frequently asked questions and systems specifications" style={{ fontWeight: 500, fontSize: '0.95rem', color: '#a1a1aa', transition: 'color 0.3s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#00f0ff'} onMouseLeave={(e) => e.currentTarget.style.color = '#a1a1aa'}>FAQs</a>
+            <a href="#about" title="Go to About Tirth Patel section" style={{ fontWeight: 500, fontSize: '0.95rem', color: '#94a3b8', transition: 'color 0.3s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#60a5fa'} onMouseLeave={(e) => e.currentTarget.style.color = '#94a3b8'}>About</a>
+            <a href="#projects" title="View Tirth Patel's software projects portfolio" style={{ fontWeight: 500, fontSize: '0.95rem', color: '#94a3b8', transition: 'color 0.3s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#60a5fa'} onMouseLeave={(e) => e.currentTarget.style.color = '#94a3b8'}>Projects</a>
+            <a href="#skills" title="Inspect Tirth Patel's technical arsenal and skills stack" style={{ fontWeight: 500, fontSize: '0.95rem', color: '#94a3b8', transition: 'color 0.3s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#60a5fa'} onMouseLeave={(e) => e.currentTarget.style.color = '#94a3b8'}>Skills</a>
+            <a href="#timeline" title="View Tirth Patel's professional work experience and academic timeline" style={{ fontWeight: 500, fontSize: '0.95rem', color: '#94a3b8', transition: 'color 0.3s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#60a5fa'} onMouseLeave={(e) => e.currentTarget.style.color = '#94a3b8'}>Experience</a>
+            <a href="#articles" title="Read Tirth Patel's technical writing and blog insights" style={{ fontWeight: 500, fontSize: '0.95rem', color: '#94a3b8', transition: 'color 0.3s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#60a5fa'} onMouseLeave={(e) => e.currentTarget.style.color = '#94a3b8'}>Articles</a>
+            <a href="#faq" title="Read frequently asked questions and systems specifications" style={{ fontWeight: 500, fontSize: '0.95rem', color: '#94a3b8', transition: 'color 0.3s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#60a5fa'} onMouseLeave={(e) => e.currentTarget.style.color = '#94a3b8'}>FAQs</a>
             <a href="#contact" title="Go to Contact Coordinates section to message Tirth Patel" className="btn btn-primary" style={{ padding: '0.5rem 1.2rem', fontSize: '0.85rem', borderRadius: '10px' }}>
               Say Hello
             </a>
@@ -1943,11 +2012,11 @@ export default function Home() {
               top: '80px',
               left: '1rem',
               right: '1rem',
-              background: 'rgba(10, 10, 16, 0.96)',
+              background: 'rgba(15, 22, 38, 0.96)',
               backdropFilter: 'blur(20px)',
               borderRadius: '20px',
               border: '1px solid rgba(255, 255, 255, 0.08)',
-              boxShadow: '0 20px 40px rgba(0,0,0,0.8), 0 0 30px rgba(99, 102, 241, 0.1)',
+              boxShadow: '0 20px 40px rgba(0,0,0,0.8), 0 0 30px rgba(59, 130, 246, 0.1)',
               padding: '2rem 1.5rem',
               zIndex: 999,
               display: 'flex',
@@ -1956,50 +2025,50 @@ export default function Home() {
               alignItems: 'center'
             }}
           >
-            <a 
-              href="#about" 
+            <a
+              href="#about"
               onClick={() => setIsMobileMenuOpen(false)}
               style={{ fontSize: '1.1rem', fontWeight: 600, color: '#f8fafc', width: '100%', textAlign: 'center', padding: '0.5rem 0', borderBottom: '1px solid rgba(255,255,255,0.03)' }}
             >
               About
             </a>
-            <a 
-              href="#projects" 
+            <a
+              href="#projects"
               onClick={() => setIsMobileMenuOpen(false)}
               style={{ fontSize: '1.1rem', fontWeight: 600, color: '#f8fafc', width: '100%', textAlign: 'center', padding: '0.5rem 0', borderBottom: '1px solid rgba(255,255,255,0.03)' }}
             >
               Projects
             </a>
-            <a 
-              href="#skills" 
+            <a
+              href="#skills"
               onClick={() => setIsMobileMenuOpen(false)}
               style={{ fontSize: '1.1rem', fontWeight: 600, color: '#f8fafc', width: '100%', textAlign: 'center', padding: '0.5rem 0', borderBottom: '1px solid rgba(255,255,255,0.03)' }}
             >
               Skills
             </a>
-            <a 
-              href="#timeline" 
+            <a
+              href="#timeline"
               onClick={() => setIsMobileMenuOpen(false)}
               style={{ fontSize: '1.1rem', fontWeight: 600, color: '#f8fafc', width: '100%', textAlign: 'center', padding: '0.5rem 0', borderBottom: '1px solid rgba(255,255,255,0.03)' }}
             >
               Experience
             </a>
-            <a 
-              href="#articles" 
+            <a
+              href="#articles"
               onClick={() => setIsMobileMenuOpen(false)}
               style={{ fontSize: '1.1rem', fontWeight: 600, color: '#f8fafc', width: '100%', textAlign: 'center', padding: '0.5rem 0', borderBottom: '1px solid rgba(255,255,255,0.03)' }}
             >
               Articles
             </a>
-            <a 
-              href="#faq" 
+            <a
+              href="#faq"
               onClick={() => setIsMobileMenuOpen(false)}
               style={{ fontSize: '1.1rem', fontWeight: 600, color: '#f8fafc', width: '100%', textAlign: 'center', padding: '0.5rem 0', borderBottom: '1px solid rgba(255,255,255,0.03)' }}
             >
               FAQs
             </a>
-            <a 
-              href="#contact" 
+            <a
+              href="#contact"
               onClick={() => setIsMobileMenuOpen(false)}
               className="btn btn-primary"
               style={{ width: '100%', justifyContent: 'center', marginTop: '0.5rem', borderRadius: '12px', padding: '0.8rem 0', fontSize: '1rem' }}
@@ -2012,44 +2081,53 @@ export default function Home() {
 
       {/* Hero Section */}
       <section className="hero" id="about">
+        <div className="hero-grid"></div>
+        <NeuralBackground />
         <div className="hero-overlay"></div>
         <div className="container" style={{ width: '100%' }}>
           <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', alignItems: 'center', gap: '3.5rem', width: '100%' }}>
-            
+
             {/* Left Copy */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8 }}
             >
-              <div className="flex" style={{ marginBottom: '1.5rem' }}>
-                <span className="tag animate-float" style={{ background: 'rgba(0, 240, 255, 0.08)', borderColor: 'rgba(0, 240, 255, 0.25)', color: 'var(--primary)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <span style={{ width: '8px', height: '8px', background: '#10b981', borderRadius: '50%', display: 'inline-block', boxShadow: '0 0 8px #10b981' }}></span>
-                  Open to Opportunities | Professional AI Developer & Software Engineer
-                </span>
+              <div className="flex" style={{ marginBottom: '1.75rem' }}>
+                <div className="hero-role-card">
+                  <div className="hero-role-logo">iB</div>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.15rem' }}>
+                    <span style={{ fontSize: '0.7rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.12em', display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+                      <span className="status-dot"></span> Currently
+                    </span>
+                    <span style={{ fontSize: '0.95rem', fontWeight: 600, color: '#f1f5f9' }}>
+                      Jr. AI/ML Developer <span style={{ color: '#64748b', fontWeight: 500 }}>@</span> <span style={{ color: '#60a5fa' }}>iBoon Technology</span>
+                    </span>
+                  </div>
+                </div>
               </div>
-              <h1 style={{ fontSize: '4rem', lineHeight: 1.05, fontWeight: 900, marginBottom: '1.5rem', fontFamily: 'var(--font-display)', letterSpacing: '-2px' }}>
+              <h1 style={{ fontSize: 'clamp(2.4rem, 4vw, 3.6rem)', lineHeight: 1.06, fontWeight: 800, marginBottom: '1.5rem', fontFamily: 'var(--font-display)', letterSpacing: '-0.035em' }}>
                 I Architect <span className="text-gradient">Agentic AI</span> & AI Automation Systems.
               </h1>
-              <p style={{ fontSize: '1.2rem', color: '#a1a1aa', maxWidth: '600px', marginBottom: '2.5rem', lineHeight: 1.6 }}>
-                Hi, I'm <strong>Tirth Patel</strong>, a certified <strong>Software Engineer</strong> and <strong>AI Orchestrator</strong> specializing in high-performance <strong>Agentic AI</strong> frameworks, secure <strong>distributed systems</strong>, and <strong>premium web experiences</strong>. Welcome to my <strong>best developer portfolio</strong>, showcasing how I build robust <strong>AI automation</strong> architectures, vector stores, and agent pipelines.
+              <p style={{ fontSize: '1.2rem', color: '#94a3b8', maxWidth: '36rem', marginBottom: '2.5rem', lineHeight: 1.6 }}>
+                Hi, I'm <strong style={{ color: '#f1f5f9' }}>Tirth Patel</strong>, a <strong style={{ color: '#f1f5f9' }}>Jr. AI/ML Developer</strong> at iBoon Technology. I build production-ready <strong style={{ color: '#f1f5f9' }}>LLM applications</strong>: retrieval-augmented generation (RAG) pipelines, multi-agent workflows, vector search and time-series forecasting models, from first prototype to deployment.
               </p>
-              
+
               <div className="flex" style={{ gap: '1rem', flexWrap: 'wrap', marginBottom: '2rem' }}>
                 <a href="#projects" title="Explore Tirth Patel's portfolio projects" className="btn btn-primary">
                   Explore Work <ArrowRight size={18} />
                 </a>
                 <a href="#contact" title="Contact Tirth Patel directly" className="btn btn-outline">
-                  Contact Coordinates
+                  Get in Touch
                 </a>
               </div>
 
               <div className="flex" style={{ gap: '2rem', flexWrap: 'wrap' }}>
-                <div className="flex" style={{ alignItems: 'center', gap: '0.5rem', color: '#71717a' }}>
+                <div className="flex" style={{ alignItems: 'center', gap: '0.5rem', color: '#64748b' }}>
                   <MapPin size={16} className="text-gradient" />
                   <span style={{ fontSize: '0.9rem' }}>Gandhinagar, Gujarat</span>
                 </div>
-                <div className="flex" style={{ alignItems: 'center', gap: '0.5rem', color: '#71717a' }}>
+                <div className="flex" style={{ alignItems: 'center', gap: '0.5rem', color: '#64748b' }}>
                   <Mail size={16} className="text-gradient" />
                   <span style={{ fontSize: '0.9rem' }}>tirth.p.patel143@gmail.com</span>
                 </div>
@@ -2069,17 +2147,17 @@ export default function Home() {
                     <span className="terminal-dot dot-yellow"></span>
                     <span className="terminal-dot dot-green"></span>
                   </div>
-                  
+
                   {/* Premium Tabs */}
                   <div className="flex" style={{ gap: '0.4rem', background: 'rgba(255,255,255,0.02)', padding: '0.2rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.03)' }}>
-                    <button 
-                      onClick={() => setTerminalTab('visual')} 
+                    <button
+                      onClick={() => setTerminalTab('visual')}
                       className={`terminal-tab-btn ${terminalTab === 'visual' ? 'active' : ''}`}
                     >
                       Visual Swarm
                     </button>
-                    <button 
-                      onClick={() => setTerminalTab('cli')} 
+                    <button
+                      onClick={() => setTerminalTab('cli')}
                       className={`terminal-tab-btn ${terminalTab === 'cli' ? 'active' : ''}`}
                     >
                       Interactive CLI
@@ -2092,138 +2170,38 @@ export default function Home() {
 
                 <AnimatePresence mode="wait">
                   {terminalTab === 'visual' ? (
-                    <motion.div 
+                    <motion.div
                       key="visual-swarm"
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
                       transition={{ duration: 0.3 }}
-                      className="flex" 
-                      style={{ flexDirection: 'column', minHeight: '320px', background: 'rgba(4, 4, 8, 0.4)' }}
+                      className="flex"
+                      style={{ flexDirection: 'column', minHeight: '320px', background: 'rgba(9, 14, 26, 0.4)' }}
                     >
-                      {/* Dynamic SVG Nodes Swarm Graph */}
-                      <div className="visualizer-container" style={{ position: 'relative', height: '240px' }}>
-                        <svg className="absolute inset-0 w-full h-full" style={{ pointerEvents: 'none' }}>
-                          {/* Connections */}
-                          {[
-                            { from: { x: 160, y: 120 }, to: { x: 60, y: 50 }, color: '#ec4899' },
-                            { from: { x: 160, y: 120 }, to: { x: 260, y: 50 }, color: '#06b6d4' },
-                            { from: { x: 160, y: 120 }, to: { x: 260, y: 190 }, color: '#818cf8' },
-                            { from: { x: 160, y: 120 }, to: { x: 60, y: 190 }, color: '#fda4af' }
-                          ].map((line, idx) => {
-                            const isSourceSelected = activeAgentNode === 'orchestrator';
-                            const isDestSelected = activeAgentNode === (idx === 0 ? 'rag' : idx === 1 ? 'seo' : idx === 2 ? 'forecaster' : 'voice');
-                            const isHighlight = isSourceSelected || isDestSelected;
-
-                            return (
-                              <g key={idx}>
-                                <line 
-                                  x1={`${line.from.x / 320 * 100}%`} 
-                                  y1={`${line.from.y / 240 * 100}%`} 
-                                  x2={`${line.to.x / 320 * 100}%`} 
-                                  y2={`${line.to.y / 240 * 100}%`} 
-                                  stroke={isHighlight ? line.color : "rgba(255, 255, 255, 0.04)"} 
-                                  strokeWidth={isHighlight ? "2.5" : "1.5"} 
-                                  style={{ transition: 'all 0.5s ease' }}
-                                />
-                                <motion.circle
-                                  r="3"
-                                  fill={line.color}
-                                  cx={0}
-                                  cy={0}
-                                  initial={{ x: `${line.from.x / 320 * 100}%`, y: `${line.from.y / 240 * 100}%` }}
-                                  animate={{
-                                    x: [`${line.from.x / 320 * 100}%`, `${line.to.x / 320 * 100}%`],
-                                    y: [`${line.from.y / 240 * 100}%`, `${line.to.y / 240 * 100}%`]
-                                  }}
-                                  transition={{
-                                    duration: 3,
-                                    repeat: Infinity,
-                                    ease: "easeInOut",
-                                    delay: idx * 0.75
-                                  }}
-                                />
-                              </g>
-                            );
-                          })}
-                        </svg>
-
-                        {/* Nodes Overlay */}
-                        {[
-                          { id: "orchestrator", label: "Orchestrator", x: 160, y: 120, size: 18, color: "#6366f1", icon: <Terminal size={14} /> },
-                          { id: "rag", label: "RAG DB", x: 60, y: 50, size: 15, color: "#ec4899", icon: <Sparkles size={12} /> },
-                          { id: "seo", label: "SEO Swarm", x: 260, y: 50, size: 15, color: "#06b6d4", icon: <Layers size={12} /> },
-                          { id: "forecaster", label: "Nexus", x: 260, y: 190, size: 15, color: "#818cf8", icon: <Cpu size={12} /> },
-                          { id: "voice", label: "Voice AI", x: 60, y: 190, size: 15, color: "#fda4af", icon: <MessageSquare size={11} /> }
-                        ].map((node) => {
-                          const isSelected = activeAgentNode === node.id;
-                          return (
-                            <motion.button
-                              key={node.id}
-                              onClick={() => setActiveAgentNode(node.id)}
-                              className="swarm-node"
-                              style={{
-                                position: 'absolute',
-                                left: `${node.x / 320 * 100}%`,
-                                top: `${node.y / 240 * 100}%`,
-                                transform: 'translate(-50%, -50%)',
-                                width: `${node.size * 2}px`,
-                                height: `${node.size * 2}px`,
-                                borderRadius: '50%',
-                                background: isSelected ? node.color : 'rgba(15, 15, 25, 0.9)',
-                                border: `1.5px solid ${node.color}`,
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                cursor: 'pointer',
-                                boxShadow: isSelected 
-                                  ? `0 0 20px ${node.color}` 
-                                  : `0 0 10px rgba(0,0,0,0.5)`,
-                                zIndex: 20,
-                                color: isSelected ? '#000000' : '#ffffff',
-                              }}
-                              whileHover={{ scale: 1.15 }}
-                              whileTap={{ scale: 0.95 }}
-                            >
-                              {node.icon}
-                              {/* Glowing Outer Ring for active node */}
-                              {isSelected && (
-                                <motion.span 
-                                  className="absolute inset-0 rounded-full"
-                                  style={{ border: `1px solid ${node.color}` }}
-                                  animate={{ scale: [1, 1.4, 1], opacity: [0.6, 0, 0.6] }}
-                                  transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-                                />
-                              )}
-                            </motion.button>
-                          );
-                        })}
-
-                        <div style={{
-                          position: 'absolute',
-                          bottom: '10px',
-                          left: '12px',
-                          fontSize: '0.65rem',
-                          color: '#64748b',
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '0.3rem'
-                        }}>
-                          <span style={{ width: '6px', height: '6px', background: '#10b981', borderRadius: '50%', display: 'inline-block' }}></span>
-                          Live Swarm Simulation Active
-                        </div>
-                      </div>
+                      {/* Agent swarm graph */}
+                      <SwarmVisualizer
+                        activeId={activeAgentNode}
+                        onSelect={setActiveAgentNode}
+                        nodes={[
+                          { id: "orchestrator", label: "Orchestrator", x: 50, y: 45, color: "#3b82f6", icon: <Terminal size={18} />, hub: true },
+                          { id: "rag", label: "RAG DB", x: 16, y: 20, color: "#14b8a6", icon: <Sparkles size={15} /> },
+                          { id: "seo", label: "SEO Swarm", x: 84, y: 20, color: "#38bdf8", icon: <Layers size={15} /> },
+                          { id: "forecaster", label: "Forecaster", x: 84, y: 68, color: "#60a5fa", icon: <Cpu size={15} /> },
+                          { id: "voice", label: "Voice AI", x: 16, y: 68, color: "#5eead4", icon: <MessageSquare size={14} /> }
+                        ]}
+                      />
 
                       {/* Selected Node Inspector Panel */}
                       {agentNodes.find(n => n.id === activeAgentNode) && (() => {
                         const selectedNode = agentNodes.find(n => n.id === activeAgentNode)!;
                         return (
-                          <motion.div 
+                          <motion.div
                             key={selectedNode.id}
                             initial={{ opacity: 0, y: 15 }}
                             animate={{ opacity: 1, y: 0 }}
                             style={{
-                              background: 'rgba(10, 10, 16, 0.95)',
+                              background: 'rgba(15, 22, 38, 0.95)',
                               borderTop: '1px solid rgba(255, 255, 255, 0.04)',
                               padding: '1.2rem 1.5rem',
                               display: 'flex',
@@ -2264,25 +2242,25 @@ export default function Home() {
                     >
                       <div ref={terminalContainerRef} className="terminal-body">
                         {terminalHistory.map((line, idx) => (
-                          <div 
-                            key={idx} 
-                            className="terminal-output" 
-                            style={{ 
-                              color: line.type === 'error' ? '#f87171' : 
-                                     line.type === 'success' ? 'var(--primary-bright)' : 
-                                     line.type === 'input' ? '#ffffff' : '#94a3b8'
+                          <div
+                            key={idx}
+                            className="terminal-output"
+                            style={{
+                              color: line.type === 'error' ? '#f87171' :
+                                line.type === 'success' ? 'var(--primary-bright)' :
+                                  line.type === 'input' ? '#ffffff' : '#94a3b8'
                             }}
                           >
                             {line.text}
                           </div>
                         ))}
                       </div>
-                      <form onSubmit={handleTerminalSubmit} className="terminal-header" style={{ background: 'rgba(8, 8, 12, 0.95)', borderTop: '1px solid rgba(255,255,255,0.03)', padding: '0.6rem 1.2rem' }}>
+                      <form onSubmit={handleTerminalSubmit} className="terminal-header" style={{ background: 'rgba(13, 19, 33, 0.95)', borderTop: '1px solid rgba(255,255,255,0.03)', padding: '0.6rem 1.2rem' }}>
                         <div className="terminal-input-line" style={{ width: '100%' }}>
                           <span className="terminal-prompt">&gt;</span>
-                          <input 
-                            type="text" 
-                            className="terminal-text-input" 
+                          <input
+                            type="text"
+                            className="terminal-text-input"
                             placeholder="Ask a question or type a command (e.g. 'skills', 'hermes')..."
                             value={terminalInput}
                             onChange={(e) => setTerminalInput(e.target.value)}
@@ -2322,7 +2300,7 @@ export default function Home() {
                 <h4 style={{ color: '#f3f4f6', fontSize: '1rem', fontWeight: 700, marginBottom: '0.2rem' }}>
                   {metric.label}
                 </h4>
-                <p style={{ color: '#71717a', fontSize: '0.8rem' }}>
+                <p style={{ color: '#64748b', fontSize: '0.8rem' }}>
                   {metric.desc}
                 </p>
               </motion.div>
@@ -2338,21 +2316,21 @@ export default function Home() {
             <h2 style={{ fontSize: '3rem', fontWeight: 800, marginBottom: '1rem' }}>
               Featured <span className="text-gradient">Agentic Work</span>
             </h2>
-            <p style={{ color: '#a1a1aa', fontSize: '1.1rem', maxWidth: '600px', marginBottom: '2.5rem' }}>
+            <p style={{ color: '#94a3b8', fontSize: '1.1rem', maxWidth: '36rem', marginBottom: '2.5rem' }}>
               A curated look into my production chatbots, automated search engine optimization crawlers, and data systems.
             </p>
 
             {/* View Mode Switcher */}
             <div className="flex" style={{ gap: '0.5rem', background: 'rgba(255,255,255,0.02)', padding: '0.3rem', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.05)', marginBottom: '2.5rem' }}>
-              <button 
-                onClick={() => setProjectViewMode('deck')} 
+              <button
+                onClick={() => setProjectViewMode('deck')}
                 className={`terminal-tab-btn ${projectViewMode === 'deck' ? 'active' : ''}`}
                 style={{ fontSize: '0.85rem' }}
               >
                 Interactive Fan Deck
               </button>
-              <button 
-                onClick={() => setProjectViewMode('grid')} 
+              <button
+                onClick={() => setProjectViewMode('grid')}
                 className={`terminal-tab-btn ${projectViewMode === 'grid' ? 'active' : ''}`}
                 style={{ fontSize: '0.85rem' }}
               >
@@ -2382,7 +2360,7 @@ export default function Home() {
 
           {projectViewMode === 'deck' ? (
             <div className="project-deck-grid">
-              
+
               {/* Left Column: Project Info Panel */}
               <div style={{ minHeight: '380px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
                 <AnimatePresence mode="wait">
@@ -2407,7 +2385,7 @@ export default function Home() {
                       {selectedDeckProject.title}
                     </h3>
 
-                    <p style={{ color: '#a1a1aa', fontSize: '1.1rem', lineHeight: 1.7 }}>
+                    <p style={{ color: '#94a3b8', fontSize: '1.1rem', lineHeight: 1.7 }}>
                       {selectedDeckProject.description}
                     </p>
 
@@ -2432,11 +2410,11 @@ export default function Home() {
                     </div>
 
                     <div className="flex" style={{ gap: '1rem', alignItems: 'center', marginTop: '1.5rem', flexWrap: 'wrap' }}>
-                      <button 
+                      <button
                         onClick={() => setSelectedProject(selectedDeckProject)}
                         className="btn btn-primary animate-float"
-                        style={{ 
-                          alignSelf: 'flex-start', 
+                        style={{
+                          alignSelf: 'flex-start',
                           background: `linear-gradient(135deg, ${selectedDeckProjectColor}, rgba(0,0,0,0.85))`,
                           border: `1.5px solid ${selectedDeckProjectColor}35`,
                           boxShadow: `0 8px 30px ${selectedDeckProjectColor}25`
@@ -2446,9 +2424,9 @@ export default function Home() {
                         Inspect Systems Blueprint <Cpu size={16} />
                       </button>
 
-                      <a 
-                        href={selectedDeckProject.link} 
-                        target="_blank" 
+                      <a
+                        href={selectedDeckProject.link}
+                        target="_blank"
                         rel="noopener noreferrer"
                         className="btn btn-outline"
                         style={{ alignSelf: 'flex-start' }}
@@ -2456,21 +2434,21 @@ export default function Home() {
                       >
                         Inspect Source Code <ExternalLink size={16} />
                       </a>
-                      
+
                       {/* Premium Interactive Swapper Widget */}
                       <div className="flex" style={{ gap: '0.6rem', alignItems: 'center', background: 'rgba(255,255,255,0.02)', padding: '0.4rem', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.05)', boxShadow: '0 4px 20px rgba(0,0,0,0.3)' }}>
-                        <button 
+                        <button
                           onClick={(e) => {
                             e.stopPropagation();
                             setSelectedDeckIndex((prev) => (prev - 1 + projectsData.length) % projectsData.length);
                           }}
                           className="terminal-tab-btn flex-center"
-                          style={{ 
-                            padding: '0.5rem', 
-                            borderRadius: '10px', 
-                            background: 'rgba(255,255,255,0.03)', 
+                          style={{
+                            padding: '0.5rem',
+                            borderRadius: '10px',
+                            background: 'rgba(255,255,255,0.03)',
                             border: '1px solid rgba(255,255,255,0.05)',
-                            color: '#a1a1aa',
+                            color: '#94a3b8',
                             cursor: 'pointer',
                             transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)'
                           }}
@@ -2481,7 +2459,7 @@ export default function Home() {
                             e.currentTarget.style.boxShadow = `0 0 15px ${selectedDeckProjectColor}30`;
                           }}
                           onMouseLeave={(e) => {
-                            e.currentTarget.style.color = '#a1a1aa';
+                            e.currentTarget.style.color = '#94a3b8';
                             e.currentTarget.style.borderColor = 'rgba(255,255,255,0.05)';
                             e.currentTarget.style.background = 'rgba(255,255,255,0.03)';
                             e.currentTarget.style.boxShadow = 'none';
@@ -2490,23 +2468,23 @@ export default function Home() {
                         >
                           <ChevronLeft size={16} />
                         </button>
-                        
+
                         <span style={{ fontSize: '0.85rem', fontFamily: 'var(--font-mono)', fontWeight: 600, color: '#f8fafc', padding: '0 0.6rem', minWidth: '55px', textAlign: 'center', userSelect: 'none' }}>
                           0{activeDeckIndex + 1} / 0{projectsData.length}
                         </span>
-                        
-                        <button 
+
+                        <button
                           onClick={(e) => {
                             e.stopPropagation();
                             setSelectedDeckIndex((prev) => (prev + 1) % projectsData.length);
                           }}
                           className="terminal-tab-btn flex-center"
-                          style={{ 
-                            padding: '0.5rem', 
-                            borderRadius: '10px', 
-                            background: 'rgba(255,255,255,0.03)', 
+                          style={{
+                            padding: '0.5rem',
+                            borderRadius: '10px',
+                            background: 'rgba(255,255,255,0.03)',
                             border: '1px solid rgba(255,255,255,0.05)',
-                            color: '#a1a1aa',
+                            color: '#94a3b8',
                             cursor: 'pointer',
                             transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)'
                           }}
@@ -2517,7 +2495,7 @@ export default function Home() {
                             e.currentTarget.style.boxShadow = `0 0 15px ${selectedDeckProjectColor}30`;
                           }}
                           onMouseLeave={(e) => {
-                            e.currentTarget.style.color = '#a1a1aa';
+                            e.currentTarget.style.color = '#94a3b8';
                             e.currentTarget.style.borderColor = 'rgba(255,255,255,0.05)';
                             e.currentTarget.style.background = 'rgba(255,255,255,0.03)';
                             e.currentTarget.style.boxShadow = 'none';
@@ -2534,12 +2512,12 @@ export default function Home() {
 
               {/* Right Column: Stacking Interactive Card Deck */}
               <div className="deck-wrapper">
-                <div 
+                <div
                   className="deck-container"
-                  style={{ 
-                    position: 'relative', 
-                    width: '290px', 
-                    height: '380px', 
+                  style={{
+                    position: 'relative',
+                    width: '290px',
+                    height: '380px',
                     cursor: 'pointer',
                   }}
                   onMouseEnter={() => setIsDeckHovered(true)}
@@ -2552,24 +2530,24 @@ export default function Home() {
                     const isSelected = selectedDeckIndex === idx;
                     const isHoveredCard = hoveredDeckIndex === idx;
                     const cardColor = projectColors[idx % projectColors.length];
-                    
+
                     // Fan geometry offsets
                     const total = projectsData.length;
                     const mid = (total - 1) / 2;
                     const offset = idx - mid; // -2, -1, 0, 1, 2
-                    
+
                     const fanRotate = isDeckHovered ? offset * 12 : offset * 3;
                     const fanX = isDeckHovered ? offset * 42 : offset * 6;
                     const fanY = isDeckHovered ? Math.abs(offset) * 12 : 0;
-                    
+
                     // Scale active or hovered cards larger
                     const scale = isHoveredCard ? 1.06 : isSelected ? 1.03 : 1 - Math.abs(offset) * 0.03;
-                    
+
                     // Z-index sorting: hovered card on absolute top, then selected card
                     let zIndex = 10 - Math.abs(offset);
                     if (isSelected) zIndex = 50;
                     if (isHoveredCard) zIndex = 100;
-                    
+
                     return (
                       <motion.div
                         key={proj.title}
@@ -2588,14 +2566,14 @@ export default function Home() {
                           width: '100%',
                           height: '100%',
                           borderRadius: '24px',
-                          background: 'rgba(10, 10, 16, 0.95)',
+                          background: 'rgba(15, 22, 38, 0.95)',
                           border: `1.5px solid ${isSelected ? cardColor : 'rgba(255, 255, 255, 0.05)'}`,
                           padding: '2.5rem',
                           display: 'flex',
                           flexDirection: 'column',
                           justifyContent: 'space-between',
-                          boxShadow: isSelected 
-                            ? `0 15px 40px ${cardColor}15, 0 0 25px rgba(0,0,0,0.8)` 
+                          boxShadow: isSelected
+                            ? `0 15px 40px ${cardColor}15, 0 0 25px rgba(0,0,0,0.8)`
                             : `0 8px 30px rgba(0,0,0,0.5)`,
                           zIndex: zIndex,
                           transformOrigin: 'bottom center',
@@ -2621,17 +2599,17 @@ export default function Home() {
                         }}
                       >
                         {/* Card Background Auroras */}
-                        <div 
-                          style={{ 
-                            position: 'absolute', 
-                            top: '-50%', 
-                            left: '-50%', 
-                            width: '200%', 
-                            height: '200%', 
-                            background: `radial-gradient(circle, ${cardColor}08 0%, transparent 60%)`, 
+                        <div
+                          style={{
+                            position: 'absolute',
+                            top: '-50%',
+                            left: '-50%',
+                            width: '200%',
+                            height: '200%',
+                            background: `radial-gradient(circle, ${cardColor}08 0%, transparent 60%)`,
                             pointerEvents: 'none',
                             borderRadius: 'inherit'
-                          }} 
+                          }}
                         />
 
                         {/* Top Label */}
@@ -2657,7 +2635,7 @@ export default function Home() {
                             <div className="flex" style={{ gap: '1.2rem', alignItems: 'center' }}>
                               <div className="swarm-node-pulse" style={{ background: cardColor, width: '12px', height: '12px', borderRadius: '50%' }} />
                               <div style={{ height: '2px', width: '40px', background: `linear-gradient(90deg, ${cardColor}, rgba(255,255,255,0.05))` }} />
-                              <div className="swarm-node-pulse" style={{ background: '#ec4899', width: '8px', height: '8px', borderRadius: '50%' }} />
+                              <div className="swarm-node-pulse" style={{ background: '#14b8a6', width: '8px', height: '8px', borderRadius: '50%' }} />
                             </div>
                           )}
                           {idx === 1 && (
@@ -2693,15 +2671,15 @@ export default function Home() {
                             /* Voice pyAudio waves */
                             <div className="flex" style={{ gap: '0.3rem', alignItems: 'center', height: '40px' }}>
                               {[8, 22, 12, 38, 26, 45, 18, 30, 10].map((h, wIdx) => (
-                                <motion.div 
-                                  key={wIdx} 
-                                  style={{ 
-                                    width: '4px', 
-                                    height: `${h}px`, 
-                                    background: cardColor, 
+                                <motion.div
+                                  key={wIdx}
+                                  style={{
+                                    width: '4px',
+                                    height: `${h}px`,
+                                    background: cardColor,
                                     borderRadius: '2px',
                                     transformOrigin: 'bottom'
-                                  }} 
+                                  }}
                                   animate={{ scaleY: [1, 0.4, 1] }}
                                   transition={{ duration: 1.5, repeat: Infinity, delay: wIdx * 0.15 }}
                                 />
@@ -2750,9 +2728,9 @@ export default function Home() {
             </div>
           ) : (
             /* Projects Fluid Grid */
-            <motion.div 
-              layout 
-              className="grid" 
+            <motion.div
+              layout
+              className="grid"
               style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '2.5rem' }}
             >
               <AnimatePresence mode="popLayout">
@@ -2787,7 +2765,7 @@ export default function Home() {
                       <h3 style={{ fontSize: '1.5rem', fontWeight: 800, marginBottom: '1rem', color: '#ffffff' }}>
                         {proj.title}
                       </h3>
-                      <p style={{ color: '#a1a1aa', fontSize: '0.95rem', lineHeight: 1.6, marginBottom: '1.5rem' }}>
+                      <p style={{ color: '#94a3b8', fontSize: '0.95rem', lineHeight: 1.6, marginBottom: '1.5rem' }}>
                         {proj.description}
                       </p>
 
@@ -2795,7 +2773,7 @@ export default function Home() {
                       <div className="grid" style={{ gridTemplateColumns: '1fr 1fr', gap: '0.8rem', background: 'rgba(255,255,255,0.01)', padding: '0.9rem', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.03)', marginBottom: '1.2rem' }}>
                         <div>
                           <span style={{ fontSize: '0.6rem', color: '#64748b', display: 'block', fontFamily: 'var(--font-mono)', fontWeight: 600, textTransform: 'uppercase', marginBottom: '0.1rem' }}>Architecture</span>
-                          <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#e4e4e7' }}>{proj.architecture || "Custom Core"}</span>
+                          <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#e2e8f0' }}>{proj.architecture || "Custom Core"}</span>
                         </div>
                         <div>
                           <span style={{ fontSize: '0.6rem', color: '#64748b', display: 'block', fontFamily: 'var(--font-mono)', fontWeight: 600, textTransform: 'uppercase', marginBottom: '0.1rem' }}>Telemetry</span>
@@ -2825,12 +2803,12 @@ export default function Home() {
                         >
                           Inspect Blueprint <Cpu size={14} />
                         </button>
-                        <a 
-                          href={proj.link} 
-                          target="_blank" 
+                        <a
+                          href={proj.link}
+                          target="_blank"
                           rel="noopener noreferrer"
                           onClick={(e) => e.stopPropagation()}
-                          className="btn btn-outline" 
+                          className="btn btn-outline"
                           style={{ padding: '0.7rem', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '12px' }}
                           title={`View source code of ${proj.title} on GitHub`}
                         >
@@ -2847,13 +2825,13 @@ export default function Home() {
       </section>
 
       {/* Skills Matrix Section */}
-      <section className="section" id="skills" style={{ background: 'rgba(3, 3, 5, 0.5)' }}>
+      <section className="section" id="skills" style={{ background: 'rgba(8, 13, 26, 0.5)' }}>
         <div className="container">
           <div className="flex" style={{ flexDirection: 'column', alignItems: 'center', marginBottom: '4.5rem', textAlign: 'center' }}>
             <h2 style={{ fontSize: '3rem', fontWeight: 800, marginBottom: '1rem' }}>
               Technical <span className="text-gradient">Arsenal</span>
             </h2>
-            <p style={{ color: '#a1a1aa', fontSize: '1.1rem', maxWidth: '600px', marginBottom: '2.5rem' }}>
+            <p style={{ color: '#94a3b8', fontSize: '1.1rem', maxWidth: '36rem', marginBottom: '2.5rem' }}>
               My engineering stack spanning Agent frameworks, core mathematical modeling, and enterprise databases.
             </p>
 
@@ -2867,52 +2845,52 @@ export default function Home() {
             {/* Row 1: Left to Right Marquee */}
             <div className="skills-marquee-track">
               {[
-                { name: "LangChain", color: "#6366f1" },
-                { name: "LlamaIndex", color: "#6366f1" },
-                { name: "RAG Systems", color: "#6366f1" },
-                { name: "Hermes Agent Framework", color: "#6366f1" },
-                { name: "Python", color: "#ec4899" },
-                { name: "FastAPI", color: "#ec4899" },
-                { name: "PostgreSQL (pgvector)", color: "#ec4899" },
-                { name: "Qdrant Vector DB", color: "#ec4899" },
-                { name: "N8N Swarms", color: "#06b6d4" },
-                { name: "Docker Platforms", color: "#06b6d4" },
-                { name: "GitHub Workflows", color: "#06b6d4" },
-                { name: "Google Analytics 4", color: "#06b6d4" },
-                { name: "Next.js", color: "#a855f7" },
-                { name: "React", color: "#a855f7" },
-                { name: "TypeScript", color: "#a855f7" },
-                { name: "Tailwind CSS", color: "#a855f7" },
+                { name: "LangChain", color: "#3b82f6" },
+                { name: "LlamaIndex", color: "#3b82f6" },
+                { name: "RAG Systems", color: "#3b82f6" },
+                { name: "Hermes Agent Framework", color: "#3b82f6" },
+                { name: "Python", color: "#14b8a6" },
+                { name: "FastAPI", color: "#14b8a6" },
+                { name: "PostgreSQL (pgvector)", color: "#14b8a6" },
+                { name: "Qdrant Vector DB", color: "#14b8a6" },
+                { name: "N8N Swarms", color: "#0ea5e9" },
+                { name: "Docker Platforms", color: "#0ea5e9" },
+                { name: "GitHub Workflows", color: "#0ea5e9" },
+                { name: "Google Analytics 4", color: "#0ea5e9" },
+                { name: "Next.js", color: "#f59e0b" },
+                { name: "React", color: "#f59e0b" },
+                { name: "TypeScript", color: "#f59e0b" },
+                { name: "Tailwind CSS", color: "#f59e0b" },
                 // Duplicate for seamless looping
-                { name: "LangChain", color: "#6366f1" },
-                { name: "LlamaIndex", color: "#6366f1" },
-                { name: "RAG Systems", color: "#6366f1" },
-                { name: "Hermes Agent Framework", color: "#6366f1" },
-                { name: "Python", color: "#ec4899" },
-                { name: "FastAPI", color: "#ec4899" },
-                { name: "PostgreSQL (pgvector)", color: "#ec4899" },
-                { name: "Qdrant Vector DB", color: "#ec4899" },
-                { name: "N8N Swarms", color: "#06b6d4" },
-                { name: "Docker Platforms", color: "#06b6d4" },
-                { name: "GitHub Workflows", color: "#06b6d4" },
-                { name: "Google Analytics 4", color: "#06b6d4" },
-                { name: "Next.js", color: "#a855f7" },
-                { name: "React", color: "#a855f7" },
-                { name: "TypeScript", color: "#a855f7" },
-                { name: "Tailwind CSS", color: "#a855f7" }
+                { name: "LangChain", color: "#3b82f6" },
+                { name: "LlamaIndex", color: "#3b82f6" },
+                { name: "RAG Systems", color: "#3b82f6" },
+                { name: "Hermes Agent Framework", color: "#3b82f6" },
+                { name: "Python", color: "#14b8a6" },
+                { name: "FastAPI", color: "#14b8a6" },
+                { name: "PostgreSQL (pgvector)", color: "#14b8a6" },
+                { name: "Qdrant Vector DB", color: "#14b8a6" },
+                { name: "N8N Swarms", color: "#0ea5e9" },
+                { name: "Docker Platforms", color: "#0ea5e9" },
+                { name: "GitHub Workflows", color: "#0ea5e9" },
+                { name: "Google Analytics 4", color: "#0ea5e9" },
+                { name: "Next.js", color: "#f59e0b" },
+                { name: "React", color: "#f59e0b" },
+                { name: "TypeScript", color: "#f59e0b" },
+                { name: "Tailwind CSS", color: "#f59e0b" }
               ].map((skill, idx) => (
-                <div 
-                  key={`${skill.name}-row1-${idx}`} 
+                <div
+                  key={`${skill.name}-row1-${idx}`}
                   className="skills-marquee-item"
                   style={{
                     borderLeft: `3.5px solid ${skill.color}`,
                     boxShadow: `0 0 15px ${skill.color}05`
                   }}
                 >
-                  <span style={{ 
-                    width: '6px', 
-                    height: '6px', 
-                    background: skill.color, 
+                  <span style={{
+                    width: '6px',
+                    height: '6px',
+                    background: skill.color,
                     borderRadius: '50%',
                     boxShadow: `0 0 8px ${skill.color}`
                   }} />
@@ -2924,54 +2902,54 @@ export default function Home() {
             {/* Row 2: Right to Left Marquee */}
             <div className="skills-marquee-track-reverse">
               {[
-                { name: "Prompt Engineering", color: "#6366f1" },
-                { name: "OpenAI & OpenRouter APIs", color: "#6366f1" },
-                { name: "OpenCV Computer Vision", color: "#6366f1" },
-                { name: "Scikit-Learn ML", color: "#6366f1" },
-                { name: "SQL Databases", color: "#ec4899" },
-                { name: "Flask APIs", color: "#ec4899" },
-                { name: "MySQL Server", color: "#ec4899" },
-                { name: "Faiss Indexing", color: "#ec4899" },
-                { name: "MeiliSearch Engines", color: "#06b6d4" },
-                { name: "Power BI Analytics", color: "#06b6d4" },
-                { name: "Pandas Statistics", color: "#06b6d4" },
-                { name: "NumPy Computations", color: "#06b6d4" },
-                { name: "Seaborn Graphs", color: "#06b6d4" },
-                { name: "HTML5 Layouts", color: "#a855f7" },
-                { name: "CSS3 Styling", color: "#a855f7" },
-                { name: "JavaScript Engine", color: "#a855f7" },
-                { name: "Vanilla CSS Systems", color: "#a855f7" },
+                { name: "Prompt Engineering", color: "#3b82f6" },
+                { name: "OpenAI & OpenRouter APIs", color: "#3b82f6" },
+                { name: "OpenCV Computer Vision", color: "#3b82f6" },
+                { name: "Scikit-Learn ML", color: "#3b82f6" },
+                { name: "SQL Databases", color: "#14b8a6" },
+                { name: "Flask APIs", color: "#14b8a6" },
+                { name: "MySQL Server", color: "#14b8a6" },
+                { name: "Faiss Indexing", color: "#14b8a6" },
+                { name: "MeiliSearch Engines", color: "#0ea5e9" },
+                { name: "Power BI Analytics", color: "#0ea5e9" },
+                { name: "Pandas Statistics", color: "#0ea5e9" },
+                { name: "NumPy Computations", color: "#0ea5e9" },
+                { name: "Seaborn Graphs", color: "#0ea5e9" },
+                { name: "HTML5 Layouts", color: "#f59e0b" },
+                { name: "CSS3 Styling", color: "#f59e0b" },
+                { name: "JavaScript Engine", color: "#f59e0b" },
+                { name: "Vanilla CSS Systems", color: "#f59e0b" },
                 // Duplicate for seamless looping
-                { name: "Prompt Engineering", color: "#6366f1" },
-                { name: "OpenAI & OpenRouter APIs", color: "#6366f1" },
-                { name: "OpenCV Computer Vision", color: "#6366f1" },
-                { name: "Scikit-Learn ML", color: "#6366f1" },
-                { name: "SQL Databases", color: "#ec4899" },
-                { name: "Flask APIs", color: "#ec4899" },
-                { name: "MySQL Server", color: "#ec4899" },
-                { name: "Faiss Indexing", color: "#ec4899" },
-                { name: "MeiliSearch Engines", color: "#06b6d4" },
-                { name: "Power BI Analytics", color: "#06b6d4" },
-                { name: "Pandas Statistics", color: "#06b6d4" },
-                { name: "NumPy Computations", color: "#06b6d4" },
-                { name: "Seaborn Graphs", color: "#06b6d4" },
-                { name: "HTML5 Layouts", color: "#a855f7" },
-                { name: "CSS3 Styling", color: "#a855f7" },
-                { name: "JavaScript Engine", color: "#a855f7" },
-                { name: "Vanilla CSS Systems", color: "#a855f7" }
+                { name: "Prompt Engineering", color: "#3b82f6" },
+                { name: "OpenAI & OpenRouter APIs", color: "#3b82f6" },
+                { name: "OpenCV Computer Vision", color: "#3b82f6" },
+                { name: "Scikit-Learn ML", color: "#3b82f6" },
+                { name: "SQL Databases", color: "#14b8a6" },
+                { name: "Flask APIs", color: "#14b8a6" },
+                { name: "MySQL Server", color: "#14b8a6" },
+                { name: "Faiss Indexing", color: "#14b8a6" },
+                { name: "MeiliSearch Engines", color: "#0ea5e9" },
+                { name: "Power BI Analytics", color: "#0ea5e9" },
+                { name: "Pandas Statistics", color: "#0ea5e9" },
+                { name: "NumPy Computations", color: "#0ea5e9" },
+                { name: "Seaborn Graphs", color: "#0ea5e9" },
+                { name: "HTML5 Layouts", color: "#f59e0b" },
+                { name: "CSS3 Styling", color: "#f59e0b" },
+                { name: "JavaScript Engine", color: "#f59e0b" },
+                { name: "Vanilla CSS Systems", color: "#f59e0b" }
               ].map((skill, idx) => (
-                <div 
-                  key={`${skill.name}-row2-${idx}`} 
+                <div
+                  key={`${skill.name}-row2-${idx}`}
                   className="skills-marquee-item"
                   style={{
                     borderLeft: `3.5px solid ${skill.color}`,
                     boxShadow: `0 0 15px ${skill.color}05`
                   }}
                 >
-                  <span style={{ 
-                    width: '6px', 
-                    height: '6px', 
-                    background: skill.color, 
+                  <span style={{
+                    width: '6px',
+                    height: '6px',
+                    background: skill.color,
                     borderRadius: '50%',
                     boxShadow: `0 0 8px ${skill.color}`
                   }} />
@@ -2980,98 +2958,127 @@ export default function Home() {
               ))}
             </div>
           </div>
+
+          {/* Skill category matrix */}
+          <div className="skill-matrix">
+            {skillCategories.map((cat, i) => (
+              <motion.div
+                key={cat.title}
+                className="skill-card"
+                style={{ ['--cat' as any]: cat.color }}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ duration: 0.5, delay: i * 0.08 }}
+              >
+                <div className="skill-card-head">
+                  <span className="skill-card-icon">{cat.icon}</span>
+                  <div>
+                    <h3>{cat.title}</h3>
+                    <span>{cat.skills.length} technologies</span>
+                  </div>
+                </div>
+                <div className="skill-card-list">
+                  {cat.skills.map(sk => <span key={sk}>{sk}</span>)}
+                </div>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* Experience & Education timeline */}
       <section className="section" id="timeline">
         <div className="container">
-          <div className="flex" style={{ flexDirection: 'column', alignItems: 'center', marginBottom: '5rem', textAlign: 'center' }}>
+          <div className="flex" style={{ flexDirection: 'column', alignItems: 'center', marginBottom: '4.5rem', textAlign: 'center' }}>
+            <span className="section-eyebrow"><Briefcase size={13} /> Career</span>
             <h2 style={{ fontSize: '3rem', fontWeight: 800, marginBottom: '1rem' }}>
-              Professional <span className="text-gradient">Timeline</span>
+              Experience & <span className="text-gradient">Education</span>
             </h2>
-            <p style={{ color: '#a1a1aa', fontSize: '1.1rem', maxWidth: '600px' }}>
-              My training internships, academic benchmarks, and education history.
+            <p style={{ color: '#94a3b8', fontSize: '1.1rem', maxWidth: '620px' }}>
+              Where I&apos;ve applied machine learning in production, and the foundations behind it.
             </p>
           </div>
 
-          <div className="timeline-container">
-            <div className="timeline-line"></div>
-
-            {timelineData.map((item, idx) => (
-              <div key={idx} className="timeline-item">
-                <div className="timeline-dot-wrapper">
-                  <div className="timeline-pulse-dot"></div>
-                </div>
-
-                {/* Alternating layouts */}
-                {idx % 2 === 0 ? (
-                  <>
-                    <div className="timeline-content-left">
-                      <span className="tag" style={{ background: 'rgba(99, 102, 241, 0.05)', color: 'var(--primary)', fontWeight: 600, fontSize: '0.8rem' }}>
-                        {item.date}
-                      </span>
-                    </div>
-                    <div className="timeline-content-right">
-                      <SpotlightCard
-                        initial={{ opacity: 0, x: 20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6, type: "spring", stiffness: 100, damping: 15 }}
-                        whileHover={{ scale: 1.01, y: -2 }}
-                        className="glass-card"
-                        style={{ padding: '2rem' }}
-                      >
-                        <div className="flex" style={{ justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.5rem' }}>
-                          <h3 style={{ fontSize: '1.3rem', fontWeight: 800 }}>{item.title}</h3>
-                          <span style={{ color: '#71717a', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-                            <MapPin size={12} /> {item.location}
-                          </span>
+          <div className="xp-grid">
+            {/* Experience */}
+            <div>
+              <div className="xp-col-title"><Briefcase size={15} /> Work Experience</div>
+              <div className="xp-rail">
+                {timelineData.filter(t => t.type === 'experience').map((item, idx) => (
+                  <motion.div
+                    key={item.title + item.organization}
+                    className={`xp-item ${item.current ? 'current' : ''}`}
+                    initial={{ opacity: 0, y: 24 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: '-60px' }}
+                    transition={{ duration: 0.5, delay: idx * 0.08 }}
+                  >
+                    <span className="xp-node"></span>
+                    <div className="xp-card">
+                      <div className="flex" style={{ justifyContent: 'space-between', alignItems: 'flex-start', gap: '1rem', flexWrap: 'wrap', marginBottom: '0.35rem' }}>
+                        <div>
+                          <h3 style={{ fontSize: '1.3rem', fontWeight: 700, color: '#f1f5f9', display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
+                            {item.title}
+                            {item.current && <span className="xp-badge"><span className="status-dot" style={{ width: 6, height: 6 }}></span>Current</span>}
+                          </h3>
+                          <h4 style={{ color: '#60a5fa', fontWeight: 600, fontSize: '1rem', marginTop: '0.25rem', fontFamily: 'var(--font-sans)', letterSpacing: 0 }}>
+                            {item.organization}
+                          </h4>
                         </div>
-                        <h4 style={{ color: 'var(--primary)', fontWeight: 600, fontSize: '1rem', marginBottom: '1rem' }}>
-                          {item.organization}
-                        </h4>
-                        <p style={{ color: '#a1a1aa', fontSize: '0.95rem', lineHeight: 1.6 }}>
-                          {item.description}
-                        </p>
-                      </SpotlightCard>
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    <div className="timeline-content-left" style={{ marginLeft: 0 }}>
-                      <SpotlightCard
-                        initial={{ opacity: 0, x: -20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6, type: "spring", stiffness: 100, damping: 15 }}
-                        whileHover={{ scale: 1.01, y: -2 }}
-                        className="glass-card"
-                        style={{ padding: '2rem' }}
-                      >
-                        <div className="flex" style={{ justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.5rem' }}>
-                          <h3 style={{ fontSize: '1.3rem', fontWeight: 800 }}>{item.title}</h3>
-                          <span style={{ color: '#71717a', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-                            <MapPin size={12} /> {item.location}
-                          </span>
+                        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: '#cbd5e1', background: 'rgba(148, 163, 184, 0.08)', border: '1px solid rgba(148, 163, 184, 0.12)', padding: '0.3rem 0.7rem', borderRadius: '8px', whiteSpace: 'nowrap' }}>
+                          {item.date}
+                        </span>
+                      </div>
+                      <div className="xp-meta">
+                        <span><MapPin size={13} /> {item.location}</span>
+                        {item.employment && <span><Clock size={13} /> {item.employment}</span>}
+                      </div>
+                      {item.highlights && (
+                        <ul className="xp-points">
+                          {item.highlights.map((h, i) => <li key={i}>{h}</li>)}
+                        </ul>
+                      )}
+                      {item.stack && (
+                        <div className="xp-stack">
+                          {item.stack.map(t => <span key={t} className="xp-chip">{t}</span>)}
                         </div>
-                        <h4 style={{ color: 'var(--secondary)', fontWeight: 600, fontSize: '1rem', marginBottom: '1rem' }}>
-                          {item.organization}
-                        </h4>
-                        <p style={{ color: '#a1a1aa', fontSize: '0.95rem', lineHeight: 1.6 }}>
-                          {item.description}
-                        </p>
-                      </SpotlightCard>
+                      )}
                     </div>
-                    <div className="timeline-content-right" style={{ textAlign: 'left' }}>
-                      <span className="tag" style={{ background: 'rgba(236, 72, 153, 0.05)', color: 'var(--secondary)', fontWeight: 600, fontSize: '0.8rem' }}>
-                        {item.date}
-                      </span>
-                    </div>
-                  </>
-                )}
+                  </motion.div>
+                ))}
               </div>
-            ))}
+            </div>
+
+            {/* Education */}
+            <div>
+              <div className="xp-col-title"><Award size={15} /> Education</div>
+              <div className="xp-rail">
+                {timelineData.filter(t => t.type === 'education').map((item, idx) => (
+                  <motion.div
+                    key={item.title}
+                    className="xp-item"
+                    initial={{ opacity: 0, y: 24 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: '-60px' }}
+                    transition={{ duration: 0.5, delay: idx * 0.08 }}
+                  >
+                    <span className="xp-node" style={{ borderColor: '#2dd4bf' }}></span>
+                    <div className="xp-card">
+                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem', color: '#5eead4' }}>{item.date}</span>
+                      <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#f1f5f9', marginTop: '0.5rem' }}>{item.title}</h3>
+                      <h4 style={{ color: '#94a3b8', fontWeight: 500, fontSize: '0.95rem', marginTop: '0.25rem', fontFamily: 'var(--font-sans)', letterSpacing: 0 }}>{item.organization}</h4>
+                      <div className="xp-meta" style={{ marginTop: '0.5rem' }}>
+                        <span><MapPin size={13} /> {item.location}</span>
+                      </div>
+                      {item.description && (
+                        <p style={{ color: '#cbd5e1', fontSize: '0.92rem', lineHeight: 1.6, marginTop: '0.9rem' }}>{item.description}</p>
+                      )}
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -3083,7 +3090,7 @@ export default function Home() {
             <h2 style={{ fontSize: '3rem', fontWeight: 800, marginBottom: '1rem' }}>
               Academic & <span className="text-gradient">Achievements</span>
             </h2>
-            <p style={{ color: '#a1a1aa', fontSize: '1.1rem', maxWidth: '600px' }}>
+            <p style={{ color: '#94a3b8', fontSize: '1.1rem', maxWidth: '36rem' }}>
               National credentials, corporate job simulation highlights, and certifications.
             </p>
           </div>
@@ -3119,7 +3126,7 @@ export default function Home() {
                   <Award size={36} className="text-gradient" style={{ marginBottom: '1.5rem', animationDuration: '4s' }} />
                   <h3 style={{ fontSize: '1.4rem', fontWeight: 800, marginBottom: '0.5rem' }}>{ach.title}</h3>
                   <h4 style={{ color: 'var(--primary)', fontWeight: 600, fontSize: '0.9rem', marginBottom: '1rem' }}>{ach.issuer}</h4>
-                  <p style={{ color: '#a1a1aa', fontSize: '0.95rem', lineHeight: 1.6 }}>{ach.desc}</p>
+                  <p style={{ color: '#94a3b8', fontSize: '0.95rem', lineHeight: 1.6 }}>{ach.desc}</p>
                 </div>
               </SpotlightCard>
             ))}
@@ -3128,16 +3135,16 @@ export default function Home() {
       </section>
 
       {/* Technical Articles & Case Studies Section */}
-      <section className="section" id="articles" style={{ background: 'rgba(3, 3, 5, 0.3)', borderTop: '1px solid var(--glass-border)', paddingBottom: '80px' }}>
+      <section className="section" id="articles" style={{ background: 'rgba(8, 13, 26, 0.3)', borderTop: '1px solid var(--glass-border)', paddingBottom: '80px' }}>
         <div className="container">
           <div className="flex" style={{ flexDirection: 'column', alignItems: 'center', marginBottom: '4rem', textAlign: 'center' }}>
-            <div className="badge flex flex-center" style={{ gap: '0.5rem', marginBottom: '1.2rem', borderColor: 'rgba(99, 102, 241, 0.2)', color: 'var(--primary)' }}>
+            <div className="badge flex flex-center" style={{ gap: '0.5rem', marginBottom: '1.2rem', borderColor: 'rgba(59, 130, 246, 0.2)', color: 'var(--primary)' }}>
               <Terminal size={14} /> TECHNICAL WRITING
             </div>
             <h2 style={{ fontSize: '3rem', fontWeight: 800, marginBottom: '1rem', letterSpacing: '-1px' }}>
               Featured Insights & <span className="text-gradient">Case Studies</span>
             </h2>
-            <p style={{ color: '#a1a1aa', fontSize: '1.1rem', maxWidth: '600px' }}>
+            <p style={{ color: '#94a3b8', fontSize: '1.1rem', maxWidth: '36rem' }}>
               Deep-dives into production architectures, comparative machine learning analyses, and autonomous orchestration framework logic.
             </p>
           </div>
@@ -3184,7 +3191,7 @@ export default function Home() {
                   right: '20px',
                   background: 'rgba(255,255,255,0.03)',
                   border: '1px solid rgba(255,255,255,0.08)',
-                  color: '#a1a1aa',
+                  color: '#94a3b8',
                   width: '40px',
                   height: '40px',
                   borderRadius: '12px',
@@ -3202,7 +3209,7 @@ export default function Home() {
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.background = 'rgba(255,255,255,0.03)';
-                  e.currentTarget.style.color = '#a1a1aa';
+                  e.currentTarget.style.color = '#94a3b8';
                 }}
               >
                 ✕
@@ -3214,10 +3221,10 @@ export default function Home() {
                   <span style={{ fontSize: '0.85rem', fontWeight: 800, color: selectedArticle.color, background: `${selectedArticle.color}12`, padding: '0.4rem 0.9rem', borderRadius: '8px', border: `1px solid ${selectedArticle.color}25`, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                     {selectedArticle.category}
                   </span>
-                  <span className="flex flex-center" style={{ fontSize: '0.85rem', color: '#71717a', gap: '0.3rem' }}>
+                  <span className="flex flex-center" style={{ fontSize: '0.85rem', color: '#64748b', gap: '0.3rem' }}>
                     <Clock size={14} /> {selectedArticle.readTime}
                   </span>
-                  <span style={{ fontSize: '0.85rem', color: '#71717a' }}>• Published Technical Writing</span>
+                  <span style={{ fontSize: '0.85rem', color: '#64748b' }}>• Published Technical Writing</span>
                 </div>
 
                 <h2 style={{ fontSize: '2.5rem', fontWeight: 900, marginBottom: '2.5rem', lineHeight: 1.25, letterSpacing: '-0.8px', color: '#ffffff' }}>
@@ -3239,17 +3246,17 @@ export default function Home() {
 
                 {/* Main Dynamic Grid Content */}
                 <div className="modal-grid-layout">
-                  
+
                   {/* Left Column (Rich technical text) */}
-                  <div className="modal-left-column" style={{ color: '#e4e4e7', fontSize: '1.05rem', lineHeight: 1.8, fontFamily: 'var(--font-sans)', textAlign: 'justify' }}>
-                    
+                  <div className="modal-left-column" style={{ color: '#e2e8f0', fontSize: '1.05rem', lineHeight: 1.8, fontFamily: 'var(--font-sans)', textAlign: 'justify' }}>
+
                     {/* Key takeaway highlight box */}
                     {selectedArticle.takeaway && (
                       <div style={{ background: `${selectedArticle.color}07`, borderLeft: `4px solid ${selectedArticle.color}`, padding: '1.5rem 1.8rem', borderRadius: '12px', marginBottom: '2.5rem', borderTopRightRadius: '12px', borderBottomRightRadius: '12px', boxShadow: 'inset 0 0 20px rgba(255,255,255,0.01)' }}>
                         <h4 style={{ fontWeight: 800, color: '#ffffff', fontSize: '1.05rem', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                           💡 Core Architecture Takeaway
                         </h4>
-                        <p style={{ margin: 0, fontSize: '0.95rem', color: '#b4b4bb', lineHeight: 1.6, textAlign: 'left' }}>
+                        <p style={{ margin: 0, fontSize: '0.95rem', color: '#cbd5e1', lineHeight: 1.6, textAlign: 'left' }}>
                           {selectedArticle.takeaway}
                         </p>
                       </div>
@@ -3262,12 +3269,12 @@ export default function Home() {
                             <span style={{ display: 'inline-block', width: '4px', height: '18px', borderRadius: '2px', background: selectedArticle.color }}></span>
                             {sec.heading}
                           </h4>
-                          <p style={{ color: '#a1a1aa', fontSize: '1rem', lineHeight: 1.75, textAlign: 'left' }}>{sec.text}</p>
+                          <p style={{ color: '#94a3b8', fontSize: '1rem', lineHeight: 1.75, textAlign: 'left' }}>{sec.text}</p>
                         </div>
                       ))
                     ) : (
                       (selectedArticle.content || selectedArticle.desc).split('\n\n').map((para: string, pIdx: number) => (
-                        <p key={pIdx} style={{ marginBottom: '1.5rem', color: '#a1a1aa', fontSize: '1rem', lineHeight: 1.75, textAlign: 'left' }}>{para}</p>
+                        <p key={pIdx} style={{ marginBottom: '1.5rem', color: '#94a3b8', fontSize: '1rem', lineHeight: 1.75, textAlign: 'left' }}>{para}</p>
                       ))
                     )}
                   </div>
@@ -3275,20 +3282,20 @@ export default function Home() {
                   {/* Right Column (Side Systems telemetry Dashboard) */}
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem', background: 'rgba(255,255,255,0.01)', border: '1px solid rgba(255,255,255,0.04)', padding: '2rem', borderRadius: '20px', position: 'sticky', top: '80px' }}>
                     <div>
-                      <h4 style={{ fontSize: '0.8rem', fontWeight: 800, color: '#71717a', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '1rem' }}>
+                      <h4 style={{ fontSize: '0.8rem', fontWeight: 800, color: '#64748b', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '1rem' }}>
                         System Telemetry
                       </h4>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.04)', paddingBottom: '0.6rem' }}>
-                          <span style={{ color: '#a1a1aa', fontSize: '0.9rem' }}>Read Complexity</span>
+                          <span style={{ color: '#94a3b8', fontSize: '0.9rem' }}>Read Complexity</span>
                           <span style={{ color: '#ffffff', fontWeight: 700, fontSize: '0.9rem' }}>{selectedArticle.complexity || "Standard Audit"}</span>
                         </div>
                         <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.04)', paddingBottom: '0.6rem' }}>
-                          <span style={{ color: '#a1a1aa', fontSize: '0.9rem' }}>Core Framework</span>
+                          <span style={{ color: '#94a3b8', fontSize: '0.9rem' }}>Core Framework</span>
                           <span style={{ color: '#ffffff', fontWeight: 700, fontSize: '0.9rem' }}>{selectedArticle.framework || "Technical Writing"}</span>
                         </div>
                         <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.04)', paddingBottom: '0.6rem' }}>
-                          <span style={{ color: '#a1a1aa', fontSize: '0.9rem' }}>Project Metric</span>
+                          <span style={{ color: '#94a3b8', fontSize: '0.9rem' }}>Project Metric</span>
                           <span style={{ color: selectedArticle.color, fontWeight: 800, fontSize: '0.9rem' }}>{selectedArticle.metric || "Verified Production"}</span>
                         </div>
                       </div>
@@ -3296,12 +3303,12 @@ export default function Home() {
 
                     {selectedArticle.techStack && (
                       <div>
-                        <h4 style={{ fontSize: '0.8rem', fontWeight: 800, color: '#71717a', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '0.8rem' }}>
+                        <h4 style={{ fontSize: '0.8rem', fontWeight: 800, color: '#64748b', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '0.8rem' }}>
                           Engineering Tech
                         </h4>
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
                           {selectedArticle.techStack.map((tech: string) => (
-                            <span key={tech} style={{ fontSize: '0.75rem', fontWeight: 600, color: '#e4e4e7', background: 'rgba(255,255,255,0.04)', padding: '0.3rem 0.6rem', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.06)' }}>
+                            <span key={tech} style={{ fontSize: '0.75rem', fontWeight: 600, color: '#e2e8f0', background: 'rgba(255,255,255,0.04)', padding: '0.3rem 0.6rem', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.06)' }}>
                               {tech}
                             </span>
                           ))}
@@ -3312,13 +3319,13 @@ export default function Home() {
                     {/* Author Coordinates Profile widget */}
                     <div style={{ borderTop: '1px solid rgba(255,255,255,0.06)', paddingTop: '1.5rem', display: 'flex', gap: '0.9rem', alignItems: 'center' }}>
                       <div style={{ position: 'relative', width: '48px', height: '48px', borderRadius: '50%', overflow: 'hidden', border: `2px solid ${selectedArticle.color}` }}>
-                        <div style={{ width: '100%', height: '100%', background: 'linear-gradient(135deg, #6366f1, #a855f7)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ffffff', fontWeight: 800, fontSize: '0.9rem' }}>
+                        <div style={{ width: '100%', height: '100%', background: 'linear-gradient(135deg, #3b82f6, #f59e0b)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ffffff', fontWeight: 800, fontSize: '0.9rem' }}>
                           TP
                         </div>
                       </div>
                       <div>
                         <h5 style={{ color: '#ffffff', fontWeight: 800, margin: 0, fontSize: '0.95rem' }}>Tirth Patel</h5>
-                        <p style={{ color: '#71717a', fontSize: '0.8rem', margin: 0 }}>AI Engineer & Developer</p>
+                        <p style={{ color: '#64748b', fontSize: '0.8rem', margin: 0 }}>AI Engineer & Developer</p>
                       </div>
                     </div>
 
@@ -3365,11 +3372,11 @@ export default function Home() {
       <AnimatePresence>
         {selectedProject && (() => {
           const brandColor = selectedProject.category.includes("AI")
-            ? "#6366f1"
+            ? "#3b82f6"
             : selectedProject.category.includes("Data")
-            ? "#ec4899"
-            : "#06b6d4";
-          
+              ? "#14b8a6"
+              : "#0ea5e9";
+
           return (
             <motion.div
               initial={{ opacity: 0 }}
@@ -3378,7 +3385,7 @@ export default function Home() {
               style={{
                 position: 'fixed',
                 inset: 0,
-                background: 'rgba(3, 3, 5, 0.9)',
+                background: 'rgba(8, 13, 26, 0.9)',
                 backdropFilter: 'blur(20px)',
                 zIndex: 9999,
                 display: 'flex',
@@ -3407,7 +3414,7 @@ export default function Home() {
                 style={{
                   width: '100%',
                   maxWidth: '920px',
-                  background: 'rgba(8, 8, 12, 0.98)',
+                  background: 'rgba(13, 19, 33, 0.98)',
                   border: `1.5px solid ${brandColor}40`,
                   boxShadow: `0 35px 80px rgba(0,0,0,0.85), 0 0 50px ${brandColor}12`,
                   borderRadius: '28px',
@@ -3428,7 +3435,7 @@ export default function Home() {
                     right: '20px',
                     background: 'rgba(255,255,255,0.02)',
                     border: '1px solid rgba(255,255,255,0.06)',
-                    color: '#a1a1aa',
+                    color: '#94a3b8',
                     width: '38px',
                     height: '38px',
                     borderRadius: '12px',
@@ -3446,7 +3453,7 @@ export default function Home() {
                   }}
                   onMouseLeave={(e) => {
                     e.currentTarget.style.background = 'rgba(255,255,255,0.02)';
-                    e.currentTarget.style.color = '#a1a1aa';
+                    e.currentTarget.style.color = '#94a3b8';
                     e.currentTarget.style.borderColor = 'rgba(255,255,255,0.06)';
                   }}
                 >
@@ -3470,10 +3477,10 @@ export default function Home() {
 
                 {/* Two-Column Responsive Layout */}
                 <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2.5rem', alignItems: 'start' }}>
-                  
+
                   {/* Left Column: Detailed Case Study Narrative */}
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-                    
+
                     {/* Narrative Overview */}
                     {selectedProject.caseStudy && (
                       <>
@@ -3482,7 +3489,7 @@ export default function Home() {
                             <span style={{ display: 'inline-block', width: '4px', height: '16px', borderRadius: '2px', background: brandColor }}></span>
                             Systems Overview
                           </h4>
-                          <p style={{ color: '#a1a1aa', fontSize: '0.98rem', lineHeight: 1.65, textAlign: 'justify' }}>
+                          <p style={{ color: '#94a3b8', fontSize: '0.98rem', lineHeight: 1.65, textAlign: 'justify' }}>
                             {selectedProject.caseStudy.overview}
                           </p>
                         </div>
@@ -3492,7 +3499,7 @@ export default function Home() {
                             <span style={{ display: 'inline-block', width: '4px', height: '16px', borderRadius: '2px', background: brandColor }}></span>
                             The Technical Challenge
                           </h4>
-                          <p style={{ color: '#a1a1aa', fontSize: '0.98rem', lineHeight: 1.65, textAlign: 'justify' }}>
+                          <p style={{ color: '#94a3b8', fontSize: '0.98rem', lineHeight: 1.65, textAlign: 'justify' }}>
                             {selectedProject.caseStudy.challenge}
                           </p>
                         </div>
@@ -3502,7 +3509,7 @@ export default function Home() {
                             <span style={{ display: 'inline-block', width: '4px', height: '16px', borderRadius: '2px', background: brandColor }}></span>
                             Architecture Blueprint
                           </h4>
-                          <p style={{ color: '#a1a1aa', fontSize: '0.98rem', lineHeight: 1.65, textAlign: 'justify' }}>
+                          <p style={{ color: '#94a3b8', fontSize: '0.98rem', lineHeight: 1.65, textAlign: 'justify' }}>
                             {selectedProject.caseStudy.blueprint}
                           </p>
                         </div>
@@ -3515,7 +3522,7 @@ export default function Home() {
                           <span style={{ display: 'inline-block', width: '4px', height: '16px', borderRadius: '2px', background: brandColor }}></span>
                           System Description
                         </h4>
-                        <p style={{ color: '#a1a1aa', fontSize: '0.98rem', lineHeight: 1.65 }}>
+                        <p style={{ color: '#94a3b8', fontSize: '0.98rem', lineHeight: 1.65 }}>
                           {selectedProject.description}
                         </p>
                       </div>
@@ -3525,36 +3532,36 @@ export default function Home() {
 
                   {/* Right Column: Dynamic Graphics, Telemetry HUD, Tech tags, & Actions */}
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '1.8rem', background: 'rgba(255,255,255,0.01)', border: '1px solid rgba(255,255,255,0.03)', padding: '1.8rem', borderRadius: '20px' }}>
-                    
+
                     {/* Dynamic Graphics & Visualizers */}
                     <div>
                       <span style={{ fontSize: '0.65rem', color: '#64748b', display: 'block', fontFamily: 'var(--font-mono)', fontWeight: 600, textTransform: 'uppercase', marginBottom: '0.8rem', letterSpacing: '0.05em' }}>Interactive Systems Activity</span>
-                      
+
                       {selectedProject.title.includes("RAG") && (
                         <svg width="100%" height="150" viewBox="0 0 400 150" style={{ overflow: 'visible' }}>
                           <defs>
                             <radialGradient id="nodeGlow" cx="50%" cy="50%" r="50%">
-                              <stop offset="0%" stopColor="#6366f1" stopOpacity="0.4" />
-                              <stop offset="100%" stopColor="#6366f1" stopOpacity="0" />
+                              <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.4" />
+                              <stop offset="100%" stopColor="#3b82f6" stopOpacity="0" />
                             </radialGradient>
                           </defs>
-                          <path d="M 50 75 Q 125 35 200 75 T 350 75" fill="none" stroke="#6366f1" strokeWidth="2" strokeOpacity="0.25" />
-                          <path d="M 50 75 Q 125 115 200 75 T 350 75" fill="none" stroke="#6366f1" strokeWidth="2" strokeOpacity="0.25" />
-                          <motion.circle r="6" fill="#6366f1">
+                          <path d="M 50 75 Q 125 35 200 75 T 350 75" fill="none" stroke="#3b82f6" strokeWidth="2" strokeOpacity="0.25" />
+                          <path d="M 50 75 Q 125 115 200 75 T 350 75" fill="none" stroke="#3b82f6" strokeWidth="2" strokeOpacity="0.25" />
+                          <motion.circle r="6" fill="#3b82f6">
                             <animateMotion dur="3.5s" repeatCount="indefinite" path="M 50 75 Q 125 35 200 75 T 350 75" />
                           </motion.circle>
-                          <motion.circle r="6" fill="#6366f1">
+                          <motion.circle r="6" fill="#3b82f6">
                             <animateMotion dur="4.5s" repeatCount="indefinite" path="M 50 75 Q 125 115 200 75 T 350 75" />
                           </motion.circle>
                           <g transform="translate(50, 75)">
                             <circle r="20" fill="url(#nodeGlow)" />
-                            <circle r="6" fill="#6366f1" />
-                            <text y="24" fill="#818cf8" fontSize="10" textAnchor="middle" fontFamily="var(--font-mono)">INPUT</text>
+                            <circle r="6" fill="#3b82f6" />
+                            <text y="24" fill="#60a5fa" fontSize="10" textAnchor="middle" fontFamily="var(--font-mono)">INPUT</text>
                           </g>
                           <g transform="translate(200, 75)">
                             <circle r="30" fill="url(#nodeGlow)" />
-                            <circle r="10" fill="#6366f1" />
-                            <circle r="10" fill="none" stroke="#6366f1" strokeWidth="1.5">
+                            <circle r="10" fill="#3b82f6" />
+                            <circle r="10" fill="none" stroke="#3b82f6" strokeWidth="1.5">
                               <animate attributeName="r" values="10;25;10" dur="2.5s" repeatCount="indefinite" />
                               <animate attributeName="opacity" values="1;0;1" dur="2.5s" repeatCount="indefinite" />
                             </circle>
@@ -3562,22 +3569,22 @@ export default function Home() {
                           </g>
                           <g transform="translate(350, 75)">
                             <circle r="20" fill="url(#nodeGlow)" />
-                            <circle r="6" fill="#6366f1" />
-                            <text y="24" fill="#818cf8" fontSize="10" textAnchor="middle" fontFamily="var(--font-mono)">RESPONSE</text>
+                            <circle r="6" fill="#3b82f6" />
+                            <text y="24" fill="#60a5fa" fontSize="10" textAnchor="middle" fontFamily="var(--font-mono)">RESPONSE</text>
                           </g>
                         </svg>
                       )}
 
                       {selectedProject.title.includes("Hermes") && (
-                        <div style={{ background: 'rgba(0,0,0,0.4)', border: '1px solid rgba(255,255,255,0.04)', borderRadius: '12px', padding: '1rem', fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: '#a855f7' }}>
+                        <div style={{ background: 'rgba(0,0,0,0.4)', border: '1px solid rgba(255,255,255,0.04)', borderRadius: '12px', padding: '1rem', fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: '#f59e0b' }}>
                           <div className="flex" style={{ justifyContent: 'space-between', marginBottom: '0.4rem', borderBottom: '1px solid rgba(255,255,255,0.05)', paddingBottom: '0.4rem' }}>
                             <span>$ hermes --swarm-status</span>
                             <span style={{ color: '#10b981' }}>● ONLINE</span>
                           </div>
-                          <p style={{ color: '#71717a' }}>[05:42:01] Loading crawlers...</p>
-                          <p style={{ color: '#a1a1aa' }}>[05:42:02] Running 17 distributed tasks...</p>
+                          <p style={{ color: '#64748b' }}>[05:42:01] Loading crawlers...</p>
+                          <p style={{ color: '#94a3b8' }}>[05:42:02] Running 17 distributed tasks...</p>
                           <p style={{ color: '#ffffff' }}>[05:42:03] Lighthouse auditor score: <strong style={{ color: '#10b981' }}>98% SEO</strong></p>
-                          <p style={{ color: '#e4e4e7', textShadow: '0 0 10px rgba(168,85,247,0.3)' }}>{"[05:42:04] fix dispatched -> github_fixer.py [PR SUCCESS]"}</p>
+                          <p style={{ color: '#e2e8f0', textShadow: '0 0 10px rgba(245, 158, 11,0.3)' }}>{"[05:42:04] fix dispatched -> github_fixer.py [PR SUCCESS]"}</p>
                         </div>
                       )}
 
@@ -3585,23 +3592,23 @@ export default function Home() {
                         <svg width="100%" height="150" viewBox="0 0 400 150" style={{ overflow: 'visible' }}>
                           <defs>
                             <linearGradient id="waveGrad" x1="0" y1="0" x2="0" y2="1">
-                              <stop offset="0%" stopColor="#ec4899" stopOpacity="0.35" />
-                              <stop offset="100%" stopColor="#ec4899" stopOpacity="0" />
+                              <stop offset="0%" stopColor="#14b8a6" stopOpacity="0.35" />
+                              <stop offset="100%" stopColor="#14b8a6" stopOpacity="0" />
                             </linearGradient>
                           </defs>
                           <path d="M 20 120 C 80 80, 120 130, 180 60 C 240 -10, 300 90, 380 30 L 380 130 L 20 130 Z" fill="url(#waveGrad)" />
-                          <path d="M 20 120 C 80 80, 120 130, 180 60 C 240 -10, 300 90, 380 30" fill="none" stroke="#ec4899" strokeWidth="3" strokeLinecap="round" />
+                          <path d="M 20 120 C 80 80, 120 130, 180 60 C 240 -10, 300 90, 380 30" fill="none" stroke="#14b8a6" strokeWidth="3" strokeLinecap="round" />
                           <line x1="20" y1="130" x2="380" y2="130" stroke="rgba(255,255,255,0.08)" strokeWidth="1" />
                           <line x1="20" y1="90" x2="380" y2="90" stroke="rgba(255,255,255,0.03)" strokeWidth="1" strokeDasharray="4 4" />
                           <line x1="20" y1="50" x2="380" y2="50" stroke="rgba(255,255,255,0.03)" strokeWidth="1" strokeDasharray="4 4" />
                           <motion.line
                             x1="20" y1="10" x2="20" y2="130"
-                            stroke="#ec4899" strokeWidth="1.5"
+                            stroke="#14b8a6" strokeWidth="1.5"
                             animate={{ x: [20, 380, 20] }}
                             transition={{ repeat: Infinity, duration: 4, ease: "linear" }}
                           />
                           <motion.circle
-                            r="5" fill="#ffffff" stroke="#ec4899" strokeWidth="2"
+                            r="5" fill="#ffffff" stroke="#14b8a6" strokeWidth="2"
                             animate={{ cx: [20, 180, 380, 180, 20], cy: [120, 60, 30, 60, 120] }}
                             transition={{ repeat: Infinity, duration: 8, ease: "easeInOut" }}
                           />
@@ -3613,15 +3620,15 @@ export default function Home() {
                           <div style={{ position: 'relative', width: '80px', height: '80px' }}>
                             <svg width="80" height="80" viewBox="0 0 100 100">
                               <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.03)" strokeWidth="8" />
-                              <circle cx="50" cy="50" r="40" fill="none" stroke="#ec4899" strokeWidth="8" strokeLinecap="round" strokeDasharray="251.2" strokeDashoffset="50.24" transform="rotate(-90 50 50)" />
+                              <circle cx="50" cy="50" r="40" fill="none" stroke="#14b8a6" strokeWidth="8" strokeLinecap="round" strokeDasharray="251.2" strokeDashoffset="50.24" transform="rotate(-90 50 50)" />
                             </svg>
                             <div className="flex-center" style={{ position: 'absolute', inset: 0, flexDirection: 'column' }}>
                               <span style={{ fontSize: '1.2rem', fontWeight: 900, color: '#ffffff', fontFamily: 'var(--font-mono)' }}>99.2%</span>
                             </div>
                           </div>
                           <div className="flex" style={{ gap: '1.2rem', fontSize: '0.72rem', fontFamily: 'var(--font-mono)' }}>
-                            <span style={{ color: '#a1a1aa' }}>Ingestion: <strong style={{ color: '#ffffff' }}>10k/s</strong></span>
-                            <span style={{ color: '#a1a1aa' }}>Stability: <strong style={{ color: '#ec4899' }}>98%</strong></span>
+                            <span style={{ color: '#94a3b8' }}>Ingestion: <strong style={{ color: '#ffffff' }}>10k/s</strong></span>
+                            <span style={{ color: '#94a3b8' }}>Stability: <strong style={{ color: '#14b8a6' }}>98%</strong></span>
                           </div>
                         </div>
                       )}
@@ -3633,13 +3640,13 @@ export default function Home() {
                             return (
                               <motion.div
                                 key={idx}
-                                animate={{ height: [`${heights[idx-1]*0.3}px`, `${heights[idx-1]}px`, `${heights[idx-1]*0.3}px`] }}
+                                animate={{ height: [`${heights[idx - 1] * 0.3}px`, `${heights[idx - 1]}px`, `${heights[idx - 1] * 0.3}px`] }}
                                 transition={{ repeat: Infinity, duration: 1.4, delay: idx * 0.12, ease: "easeInOut" }}
                                 style={{
                                   width: '5px',
                                   borderRadius: '3px',
-                                  background: 'linear-gradient(to top, #06b6d4, #0891b2)',
-                                  boxShadow: '0 0 8px rgba(6,182,212,0.4)'
+                                  background: 'linear-gradient(to top, #0ea5e9, #0284c7)',
+                                  boxShadow: '0 0 8px rgba(14, 165, 233,0.4)'
                                 }}
                               />
                             );
@@ -3651,7 +3658,7 @@ export default function Home() {
                     {/* Live Systems Telemetry */}
                     <div>
                       <span style={{ fontSize: '0.65rem', color: '#64748b', display: 'block', fontFamily: 'var(--font-mono)', fontWeight: 600, textTransform: 'uppercase', marginBottom: '0.6rem', letterSpacing: '0.05em' }}>Performance Telemetry</span>
-                      
+
                       <div className="grid" style={{ gridTemplateColumns: '1fr 1fr', gap: '0.8rem' }}>
                         <div style={{ background: 'rgba(255,255,255,0.01)', border: '1px solid rgba(255,255,255,0.03)', padding: '0.8rem', borderRadius: '12px' }}>
                           <span style={{ fontSize: '0.6rem', color: '#64748b', display: 'block', fontFamily: 'var(--font-mono)', textTransform: 'uppercase' }}>Operational Metric</span>
@@ -3672,7 +3679,7 @@ export default function Home() {
                     {selectedProject.caseStudy && (
                       <div>
                         <span style={{ fontSize: '0.65rem', color: '#64748b', display: 'block', fontFamily: 'var(--font-mono)', fontWeight: 600, textTransform: 'uppercase', marginBottom: '0.6rem', letterSpacing: '0.05em' }}>Proven Systems Impact</span>
-                        <ul style={{ paddingLeft: '1.2rem', margin: 0, color: '#a1a1aa', fontSize: '0.9rem', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+                        <ul style={{ paddingLeft: '1.2rem', margin: 0, color: '#94a3b8', fontSize: '0.9rem', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
                           {selectedProject.caseStudy.impactDetails.map((det, dIdx) => (
                             <li key={dIdx} style={{ lineHeight: 1.4 }}>{det}</li>
                           ))}
@@ -3699,9 +3706,9 @@ export default function Home() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn btn-primary"
-                        style={{ 
-                          flex: 1, 
-                          justifyContent: 'center', 
+                        style={{
+                          flex: 1,
+                          justifyContent: 'center',
                           background: `linear-gradient(135deg, ${brandColor}, rgba(0,0,0,0.85))`,
                           border: `1.5px solid ${brandColor}40`,
                           boxShadow: `0 8px 25px ${brandColor}20`
@@ -3709,7 +3716,7 @@ export default function Home() {
                       >
                         Verify Live Repo <ExternalLink size={14} />
                       </a>
-                      
+
                       <button
                         onClick={() => {
                           setSelectedProject(null);
@@ -3720,7 +3727,7 @@ export default function Home() {
                           }
                         }}
                         className="btn btn-outline"
-                        style={{ 
+                        style={{
                           justifyContent: 'center',
                           padding: '0.7rem 1.2rem'
                         }}
@@ -3740,35 +3747,35 @@ export default function Home() {
       </AnimatePresence>
 
       {/* FAQ Section */}
-      <section className="section" id="faq" style={{ paddingBottom: '120px', borderTop: '1px solid var(--glass-border)', background: 'radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.01) 0%, rgba(0,0,0,0.85) 100%)', position: 'relative', overflow: 'hidden' }}>
+      <section className="section" id="faq" style={{ paddingBottom: '120px', borderTop: '1px solid var(--glass-border)', background: 'radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.01) 0%, rgba(10, 15, 28, 0.6) 100%)', position: 'relative', overflow: 'hidden' }}>
         <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '1px', background: 'linear-gradient(90deg, transparent, var(--glass-border), transparent)' }} />
-        
+
         <div className="container">
           <div style={{ textAlign: 'center', marginBottom: '5rem' }}>
-            <span className="tag animate-float" style={{ background: 'rgba(0, 240, 255, 0.06)', borderColor: 'rgba(0, 240, 255, 0.15)', color: 'var(--primary)', display: 'inline-flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1.5rem' }}>
+            <span className="tag animate-float" style={{ background: 'rgba(96, 165, 250, 0.06)', borderColor: 'rgba(96, 165, 250, 0.15)', color: 'var(--primary)', display: 'inline-flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1.5rem' }}>
               <Terminal size={14} className="text-gradient" />
-              COGNITIVE ORACLE SCANNER
+              RAG PIPELINE · Q&A
             </span>
             <h2 style={{ fontSize: '3.5rem', fontWeight: 900, marginBottom: '1.5rem', letterSpacing: '-2px', fontFamily: 'var(--font-display)', lineHeight: 1.1 }}>
-              Interactive Knowledge <span className="text-gradient">Matrix</span>
+              Frequently Asked <span className="text-gradient">Questions</span>
             </h2>
-            <p style={{ color: '#a1a1aa', fontSize: '1.15rem', maxWidth: '600px', margin: '0 auto', lineHeight: 1.6 }}>
-              Select any diagnostic node below to direct the holographic scanner swarms and decode active system operational specifications.
+            <p style={{ color: '#94a3b8', fontSize: '1.15rem', maxWidth: '36rem', margin: '0 auto', lineHeight: 1.6 }}>
+              Pick a question to watch it flow through a retrieval-augmented generation pipeline (embed, retrieve, rerank, generate) before the grounded answer appears.
             </p>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '4rem', alignItems: 'stretch' }}>
-            
+
             {/* Left FAQ Dynamic Diagnostic Console */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.4rem', justifyContent: 'center' }}>
               <span style={{ fontSize: '0.7rem', fontWeight: 800, color: '#64748b', textTransform: 'uppercase', letterSpacing: '2px', display: 'block', fontFamily: 'var(--font-mono)', marginBottom: '0.5rem' }}>
                 &gt;&gt; FAQS GATEWAY NODES LIST
               </span>
-              
+
               {faqItems.map((faq, idx) => {
                 const isActive = activeFaqId === faq.id;
                 const activeColor = faq.color;
-                
+
                 return (
                   <motion.button
                     key={faq.id}
@@ -3823,14 +3830,14 @@ export default function Home() {
 
                     <div style={{ flex: 1 }}>
                       <div className="flex" style={{ justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem' }}>
-                        <span style={{ fontSize: '0.65rem', fontWeight: 800, color: isActive ? activeColor : '#71717a', fontFamily: 'var(--font-mono)' }}>
-                          [NODE::0{idx+1}]
+                        <span style={{ fontSize: '0.65rem', fontWeight: 800, color: isActive ? activeColor : '#64748b', fontFamily: 'var(--font-mono)' }}>
+                          [NODE::0{idx + 1}]
                         </span>
-                        <span className="tag" style={{ fontSize: '0.6rem', padding: '0.1rem 0.5rem', background: isActive ? `${activeColor}10` : 'rgba(255,255,255,0.02)', borderColor: isActive ? `${activeColor}20` : 'rgba(255,255,255,0.04)', color: isActive ? activeColor : '#71717a' }}>
+                        <span className="tag" style={{ fontSize: '0.6rem', padding: '0.1rem 0.5rem', background: isActive ? `${activeColor}10` : 'rgba(255,255,255,0.02)', borderColor: isActive ? `${activeColor}20` : 'rgba(255,255,255,0.04)', color: isActive ? activeColor : '#64748b' }}>
                           SEC::{faq.category.toUpperCase().split(" ")[0]}
                         </span>
                       </div>
-                      <h4 style={{ fontSize: '0.98rem', fontWeight: 800, color: isActive ? '#ffffff' : '#b4b4bb', margin: 0, lineHeight: 1.3, letterSpacing: '-0.3px' }}>
+                      <h4 style={{ fontSize: '0.98rem', fontWeight: 800, color: isActive ? '#ffffff' : '#cbd5e1', margin: 0, lineHeight: 1.3, letterSpacing: '-0.3px' }}>
                         {faq.question}
                       </h4>
                     </div>
@@ -3845,7 +3852,7 @@ export default function Home() {
               return (
                 <div style={{ display: 'flex', flexDirection: 'column' }}>
                   <div style={{
-                    background: 'rgba(5, 5, 8, 0.9)',
+                    background: 'rgba(10, 15, 28, 0.9)',
                     border: `1.5px solid ${activeFaq.color}25`,
                     boxShadow: `0 30px 80px rgba(0,0,0,0.9), 0 0 60px ${activeFaq.color}05`,
                     borderRadius: '28px',
@@ -3857,89 +3864,16 @@ export default function Home() {
                     padding: '2.5rem',
                     gap: '2rem'
                   }}>
-                    {/* Top Concentric Dials SVG Radar */}
-                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative' }}>
-                      <svg viewBox="0 0 200 200" style={{ width: '220px', height: '220px', overflow: 'visible', pointerEvents: 'none' }}>
-                        {/* Gradients definition */}
-                        <defs>
-                          <radialGradient id="radarScanGrad" cx="50%" cy="50%" r="50%">
-                            <stop offset="0%" stopColor={`${activeFaq.color}20`} />
-                            <stop offset="100%" stopColor="transparent" />
-                          </radialGradient>
-                          <radialGradient id="sweepLaserGrad" cx="50%" cy="50%" r="50%">
-                            <stop offset="0%" stopColor={`${activeFaq.color}40`} />
-                            <stop offset="70%" stopColor={`${activeFaq.color}08`} />
-                            <stop offset="100%" stopColor="transparent" />
-                          </radialGradient>
-                        </defs>
-                        
-                        {/* Concentric grid circles */}
-                        <circle cx="100" cy="100" r="90" fill="none" stroke="rgba(255,255,255,0.015)" strokeWidth="1" />
-                        <circle cx="100" cy="100" r="90" fill="url(#radarScanGrad)" />
-                        <circle cx="100" cy="100" r="70" fill="none" stroke="rgba(255,255,255,0.025)" strokeWidth="1.5" strokeDasharray="4 4" />
-                        <circle cx="100" cy="100" r="50" fill="none" stroke={`${activeFaq.color}15`} strokeWidth="1" />
-                        <circle cx="100" cy="100" r="25" fill="none" stroke={`${activeFaq.color}30`} strokeWidth="1.5" strokeDasharray="2 2" />
-
-                        {/* Radar crosshairs axes */}
-                        <line x1="5" y1="100" x2="195" y2="100" stroke="rgba(255,255,255,0.02)" strokeWidth="1" />
-                        <line x1="100" y1="5" x2="100" y2="195" stroke="rgba(255,255,255,0.02)" strokeWidth="1" />
-                        
-                        {/* Glowing Outer radar ring tick lines */}
-                        {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((deg) => {
-                          const rad = (deg * Math.PI) / 180;
-                          const x1 = (100 + 88 * Math.cos(rad)).toFixed(4);
-                          const y1 = (100 + 88 * Math.sin(rad)).toFixed(4);
-                          const x2 = (100 + 93 * Math.cos(rad)).toFixed(4);
-                          const y2 = (100 + 93 * Math.sin(rad)).toFixed(4);
-                          return (
-                            <line key={deg} x1={x1} y1={y1} x2={x2} y2={y2} stroke={deg % 90 === 0 ? `${activeFaq.color}60` : "rgba(255,255,255,0.04)"} strokeWidth={deg % 90 === 0 ? 1.5 : 1} />
-                          );
-                        })}
-
-                        {/* Animated Rotating sweeping laser cone */}
-                        <motion.path
-                          d="M 100 100 L 100 10 A 90 90 0 0 1 163.64 36.36 Z"
-                          fill="url(#sweepLaserGrad)"
-                          style={{ originX: '100px', originY: '100px' }}
-                          animate={{ rotate: 360 }}
-                          transition={{ repeat: Infinity, duration: 4.8, ease: "linear" }}
-                        />
-
-                        {/* Animated Sweep Line */}
-                        <motion.line
-                          x1="100" y1="100" x2="100" y2="10"
-                          stroke={activeFaq.color}
-                          strokeWidth="1.5"
-                          style={{ originX: '100px', originY: '100px' }}
-                          animate={{ rotate: 360 }}
-                          transition={{ repeat: Infinity, duration: 4.8, ease: "linear" }}
-                        />
-
-                        {/* Central pulsing core node */}
-                        <motion.circle
-                          cx="100" cy="100" r="12"
-                          fill={`${activeFaq.color}25`}
-                          stroke={activeFaq.color}
-                          strokeWidth="2"
-                          animate={{ scale: [1, 1.25, 1], opacity: [0.7, 1, 0.7] }}
-                          transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-                        />
-                      </svg>
-
-                      {/* Diagnostic Overlay HUD text */}
-                      <div style={{ position: 'absolute', top: 5, left: 10, fontFamily: 'var(--font-mono)', fontSize: '0.62rem', color: '#64748b' }}>
-                        <div>RANGE::SYS_DECODED</div>
-                        <div>AZIMUTH::314.15°</div>
-                      </div>
-
-                      <div style={{ position: 'absolute', top: 5, right: 10, fontFamily: 'var(--font-mono)', fontSize: '0.62rem', color: '#64748b', textAlign: 'right' }}>
-                        <div>CORE_INTEGRITY::99.8%</div>
-                        <div style={{ color: activeFaq.color }}>DEC_SECTOR::ACTIVE</div>
-                      </div>
-                    </div>
+                    {/* Animated RAG pipeline that resolves the selected question */}
+                    <RagPipelineVisual
+                      progress={faqScanProgress}
+                      status={faqTerminalStatus}
+                      color={activeFaq.color}
+                      seedKey={activeFaq.id}
+                    />
 
                     {/* Interactive Decoder Scanner Log bar */}
-                    <div style={{ background: '#020204', border: '1px solid rgba(255,255,255,0.03)', borderRadius: '14px', padding: '1rem 1.2rem', display: 'flex', flexDirection: 'column', gap: '0.45rem', minHeight: '90px' }}>
+                    <div style={{ background: '#070b14', border: '1px solid rgba(255,255,255,0.03)', borderRadius: '14px', padding: '1rem 1.2rem', display: 'flex', flexDirection: 'column', gap: '0.45rem', minHeight: '90px' }}>
                       <span style={{ fontSize: '0.58rem', fontWeight: 800, color: '#64748b', fontFamily: 'var(--font-mono)', display: 'block', textTransform: 'uppercase', letterSpacing: '1px' }}>
                         Swarm Signal Tracing
                       </span>
@@ -3948,7 +3882,7 @@ export default function Home() {
                           <div style={{ color: '#4b5563', fontStyle: 'italic' }}>Radar sweeping. Select active gateway node...</div>
                         )}
                         {faqTerminalLogs.map((log, idx) => (
-                          <div key={idx} style={{ color: (log && log.startsWith('✅')) ? '#10b981' : (log && log.startsWith('🤖')) ? activeFaq.color : '#a1a1aa' }}>
+                          <div key={idx} style={{ color: (log && log.startsWith('✅')) ? '#10b981' : (log && log.startsWith('🤖')) ? activeFaq.color : '#94a3b8' }}>
                             &gt;&gt; {log}
                           </div>
                         ))}
@@ -3971,7 +3905,7 @@ export default function Home() {
                         <span>ORACLE DECODED READOUT HUD</span>
                         <span style={{ color: activeFaq.color }}>[SECTOR::{activeFaq.category.toUpperCase().replace(/\s+/g, "_")}]</span>
                       </div>
-                      
+
                       <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         {faqTerminalStatus === 'solving' && (
                           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.6rem' }}>
@@ -3983,7 +3917,7 @@ export default function Home() {
                                 transition={{ ease: 'easeInOut' }}
                               />
                             </div>
-                            <span style={{ color: '#71717a', fontSize: '0.72rem', fontFamily: 'var(--font-mono)' }}>Decryption in progress...</span>
+                            <span style={{ color: '#64748b', fontSize: '0.72rem', fontFamily: 'var(--font-mono)' }}>Decryption in progress...</span>
                           </div>
                         )}
                         {faqTerminalStatus === 'done' && (
@@ -4012,46 +3946,46 @@ export default function Home() {
       <section className="section" id="contact" style={{ paddingBottom: '120px' }}>
         <div className="container">
           <SpotlightCard id="contact-form-container" className="glass-card" style={{ padding: '4rem', position: 'relative', overflow: 'hidden' }} whileHover={{ scale: 1 }} whileTap={{ scale: 1 }}>
-            
+
             <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '3rem', alignItems: 'center' }}>
-              
+
               {/* Form Info */}
               <div>
                 <h2 style={{ fontSize: '3.5rem', fontWeight: 900, marginBottom: '1.5rem', letterSpacing: '-2px', lineHeight: 1.1 }}>
                   Let's Build <span className="text-gradient">Something Iconic.</span>
                 </h2>
-                <p style={{ color: '#a1a1aa', fontSize: '1.15rem', marginBottom: '2.5rem', lineHeight: 1.6 }}>
-                  Currently accepting technical roles, autonomous swarm projects, and advanced integrations. Send me a message directly or connect via my active coordinates below.
+                <p style={{ color: '#94a3b8', fontSize: '1.15rem', marginBottom: '2.5rem', lineHeight: 1.6 }}>
+                  Have an AI/ML problem, a collaboration idea, or just want to talk about LLMs and agents? Send me a message or reach out through any of the channels below.
                 </p>
 
                 <div className="flex" style={{ flexDirection: 'column', gap: '1.5rem', marginBottom: '2.5rem' }}>
-                  <a href="mailto:tirth.p.patel143@gmail.com" title="Email Tirth Patel directly at tirth.p.patel143@gmail.com" className="flex" style={{ gap: '0.8rem', color: '#a1a1aa', fontSize: '1.05rem', alignItems: 'center', transition: 'color 0.3s' }} onMouseEnter={(e) => e.currentTarget.style.color = 'var(--primary-bright)'} onMouseLeave={(e) => e.currentTarget.style.color = '#a1a1aa'}>
+                  <a href="mailto:tirth.p.patel143@gmail.com" title="Email Tirth Patel directly at tirth.p.patel143@gmail.com" className="flex" style={{ gap: '0.8rem', color: '#94a3b8', fontSize: '1.05rem', alignItems: 'center', transition: 'color 0.3s' }} onMouseEnter={(e) => e.currentTarget.style.color = 'var(--primary-bright)'} onMouseLeave={(e) => e.currentTarget.style.color = '#94a3b8'}>
                     <Mail size={20} className="text-gradient" /> tirth.p.patel143@gmail.com
                   </a>
-                  <a href="tel:6353782035" title="Call Tirth Patel at +91 6353782035" className="flex" style={{ gap: '0.8rem', color: '#a1a1aa', fontSize: '1.05rem', alignItems: 'center', transition: 'color 0.3s' }} onMouseEnter={(e) => e.currentTarget.style.color = 'var(--primary-bright)'} onMouseLeave={(e) => e.currentTarget.style.color = '#a1a1aa'}>
+                  <a href="tel:6353782035" title="Call Tirth Patel at +91 6353782035" className="flex" style={{ gap: '0.8rem', color: '#94a3b8', fontSize: '1.05rem', alignItems: 'center', transition: 'color 0.3s' }} onMouseEnter={(e) => e.currentTarget.style.color = 'var(--primary-bright)'} onMouseLeave={(e) => e.currentTarget.style.color = '#94a3b8'}>
                     <Phone size={20} className="text-gradient" /> +91 6353782035
                   </a>
-                  <div className="flex" style={{ gap: '0.8rem', color: '#a1a1aa', fontSize: '1.05rem', alignItems: 'center' }}>
+                  <div className="flex" style={{ gap: '0.8rem', color: '#94a3b8', fontSize: '1.05rem', alignItems: 'center' }}>
                     <MapPin size={20} className="text-gradient" /> Gandhinagar, Gujarat, India
                   </div>
                 </div>
 
                 <div className="flex" style={{ gap: '1.5rem', marginBottom: '2.5rem' }}>
-                  <a 
-                    href="https://github.com/tirthpatel143" 
-                    target="_blank" 
+                  <a
+                    href="https://github.com/tirthpatel143"
+                    target="_blank"
                     rel="noopener noreferrer"
-                    className="btn btn-outline" 
+                    className="btn btn-outline"
                     style={{ padding: '0.6rem 1.2rem', borderRadius: '10px', fontSize: '0.9rem', gap: '0.5rem' }}
                     title="View Tirth Patel's GitHub Profile"
                   >
                     <GithubIcon size={16} /> GitHub
                   </a>
-                  <a 
-                    href="https://www.linkedin.com/in/tirthpatel143/" 
-                    target="_blank" 
+                  <a
+                    href="https://www.linkedin.com/in/tirthpatel143/"
+                    target="_blank"
                     rel="noopener noreferrer"
-                    className="btn btn-outline" 
+                    className="btn btn-outline"
                     style={{ padding: '0.6rem 1.2rem', borderRadius: '10px', fontSize: '0.9rem', gap: '0.5rem' }}
                     title="Connect with Tirth Patel on LinkedIn"
                   >
@@ -4064,7 +3998,7 @@ export default function Home() {
                   <div style={{ position: 'absolute', top: 0, left: 0, height: '2px', width: '35%', background: 'linear-gradient(90deg, var(--primary), transparent)' }} />
                   <div className="flex" style={{ justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.2rem' }}>
                     <span style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', color: '#94a3b8', display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 600 }}>
-                      <span className="swarm-node-pulse" style={{ width: '8px', height: '8px', background: '#00f0ff', borderRadius: '50%', display: 'inline-block', boxShadow: '0 0 10px #00f0ff' }}></span>
+                      <span className="swarm-node-pulse" style={{ width: '8px', height: '8px', background: '#60a5fa', borderRadius: '50%', display: 'inline-block', boxShadow: '0 0 10px #60a5fa' }}></span>
                       GATEWAY STATUS: ACTIVE
                     </span>
                     <span style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', color: 'var(--primary-bright)', fontWeight: 600 }}>ping: 14ms</span>
@@ -4076,7 +4010,7 @@ export default function Home() {
                     </div>
                     <div style={{ background: 'rgba(0,0,0,0.3)', padding: '1rem', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.02)' }}>
                       <span style={{ fontSize: '0.65rem', color: '#64748b', display: 'block', fontFamily: 'var(--font-mono)', fontWeight: 600, marginBottom: '0.2rem' }}>DATABASE RESPONSE</span>
-                      <span style={{ fontSize: '1.1rem', fontWeight: 800, color: '#06b6d4', fontFamily: 'var(--font-display)' }}>Qdrant Vector DB</span>
+                      <span style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0ea5e9', fontFamily: 'var(--font-display)' }}>Qdrant Vector DB</span>
                     </div>
                   </div>
                 </div>
@@ -4093,14 +4027,14 @@ export default function Home() {
                       exit={{ opacity: 0 }}
                       style={{ textAlign: 'center', padding: '2rem 0' }}
                     >
-                      <CheckCircle2 size={60} style={{ color: 'var(--primary)', marginBottom: '1.5rem', margin: '0 auto', filter: 'drop-shadow(0 0 10px rgba(99, 102, 241, 0.4))' }} />
-                      <h3 style={{ fontSize: '1.8rem', fontWeight: 800, marginBottom: '0.8rem' }}>Transmission Received!</h3>
-                      <p style={{ color: '#a1a1aa', lineHeight: 1.6 }}>
-                        Thank you for getting in touch. I will read your message and respond via email within 24 hours. Let's make something amazing.
+                      <CheckCircle2 size={60} style={{ color: 'var(--primary)', marginBottom: '1.5rem', margin: '0 auto', filter: 'drop-shadow(0 0 10px rgba(59, 130, 246, 0.4))' }} />
+                      <h3 style={{ fontSize: '1.8rem', fontWeight: 800, marginBottom: '0.8rem' }}>Message sent!</h3>
+                      <p style={{ color: '#94a3b8', lineHeight: 1.6 }}>
+                        Thanks for getting in touch. I&apos;ll read your message and reply by email within 24 hours.
                       </p>
                     </motion.div>
                   ) : (
-                    <motion.form 
+                    <motion.form
                       key="form"
                       onSubmit={handleContactSubmit}
                       initial={{ opacity: 0 }}
@@ -4109,7 +4043,7 @@ export default function Home() {
                     >
                       {/* Interactive Quick Templates */}
                       <div style={{ marginBottom: '2rem' }}>
-                        <label style={{ fontSize: '0.8rem', fontWeight: 800, color: '#71717a', textTransform: 'uppercase', letterSpacing: '1px', display: 'block', marginBottom: '0.8rem' }}>
+                        <label style={{ fontSize: '0.8rem', fontWeight: 800, color: '#64748b', textTransform: 'uppercase', letterSpacing: '1px', display: 'block', marginBottom: '0.8rem' }}>
                           ⚡ Click a Quick-Template Preset:
                         </label>
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
@@ -4142,7 +4076,7 @@ export default function Home() {
                               style={{
                                 background: 'rgba(255,255,255,0.02)',
                                 border: '1px solid rgba(255,255,255,0.06)',
-                                color: '#e4e4e7',
+                                color: '#e2e8f0',
                                 padding: '0.5rem 0.9rem',
                                 borderRadius: '10px',
                                 fontSize: '0.8rem',
@@ -4152,7 +4086,7 @@ export default function Home() {
                               }}
                               onMouseEnter={(e) => {
                                 e.currentTarget.style.borderColor = 'var(--primary)';
-                                e.currentTarget.style.background = 'rgba(99, 102, 241, 0.05)';
+                                e.currentTarget.style.background = 'rgba(59, 130, 246, 0.05)';
                               }}
                               onMouseLeave={(e) => {
                                 e.currentTarget.style.borderColor = 'rgba(255,255,255,0.06)';
@@ -4166,10 +4100,10 @@ export default function Home() {
                       </div>
 
                       <div className="contact-input-group">
-                        <input 
-                          type="text" 
+                        <input
+                          type="text"
                           placeholder=" "
-                          className="contact-input" 
+                          className="contact-input"
                           id="form-name"
                           required
                           value={formData.name}
@@ -4179,10 +4113,10 @@ export default function Home() {
                       </div>
 
                       <div className="contact-input-group">
-                        <input 
-                          type="email" 
+                        <input
+                          type="email"
                           placeholder=" "
-                          className="contact-input" 
+                          className="contact-input"
                           id="form-email"
                           required
                           value={formData.email}
@@ -4192,9 +4126,9 @@ export default function Home() {
                       </div>
 
                       <div className="contact-input-group" style={{ marginBottom: '2.5rem' }}>
-                        <textarea 
+                        <textarea
                           placeholder=" "
-                          className="contact-input contact-textarea" 
+                          className="contact-input contact-textarea"
                           id="form-message"
                           required
                           value={formData.message}
@@ -4203,50 +4137,44 @@ export default function Home() {
                         <label htmlFor="form-message" className="contact-label">Your Message</label>
                       </div>
 
+                      {/* Honeypot field: hidden from people, often filled by spam bots */}
+                      <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}>
+                        <label htmlFor="form-company">Company</label>
+                        <input
+                          id="form-company"
+                          type="text"
+                          tabIndex={-1}
+                          autoComplete="off"
+                          value={formData.company}
+                          onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                        />
+                      </div>
+
+                      {formError && (
+                        <div role="alert" className="contact-error">
+                          <span>{formError}</span>
+                          <button type="button" onClick={openDirectEmail}>Email me directly →</button>
+                        </div>
+                      )}
+
                       <div className="flex" style={{ gap: '1rem', marginTop: '1rem' }}>
-                        <button 
-                          type="submit" 
-                          className="btn btn-primary" 
+                        <button
+                          type="submit"
+                          className="btn btn-primary"
                           disabled={formStatus === 'sending'}
-                          style={{ flex: 1, justifyContent: 'center' }}
+                          style={{ flex: 1, justifyContent: 'center', whiteSpace: 'nowrap', opacity: formStatus === 'sending' ? 0.7 : 1 }}
                         >
-                          {formStatus === 'sending' ? 'Sending Data...' : 'Dispatch Message'} <Send size={16} />
+                          {formStatus === 'sending' ? 'Sending…' : 'Send Message'} <Send size={16} />
                         </button>
-                        
+
                         <button
                           type="button"
-                          onClick={() => {
-                            const subject = encodeURIComponent(
-                              formData.name ? `Inquiry from ${formData.name} (Tirth Patel Portfolio)` : "Collaboration Inquiry | Tirth Patel Portfolio"
-                            );
-                            const body = encodeURIComponent(
-                              `${formData.message || 'Hi Tirth,\n\nI would love to connect with you...'}\n\n---\nSender: ${formData.name || 'Visitor'}\nEmail: ${formData.email || 'Not specified'}`
-                            );
-                            window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=tirth.p.patel143@gmail.com&su=${subject}&body=${body}`, '_blank');
-                          }}
+                          onClick={openDirectEmail}
                           className="btn btn-outline"
-                          style={{ 
-                            padding: '0.7rem 1.2rem',
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '0.5rem',
-                            borderColor: '#ea433580',
-                            color: '#ffffff',
-                            background: 'rgba(234, 67, 53, 0.05)'
-                          }}
-                          onMouseEnter={(e) => {
-                            e.currentTarget.style.borderColor = '#ea4335';
-                            e.currentTarget.style.background = 'rgba(234, 67, 53, 0.15)';
-                            e.currentTarget.style.boxShadow = '0 0 15px rgba(234, 67, 53, 0.2)';
-                          }}
-                          onMouseLeave={(e) => {
-                            e.currentTarget.style.borderColor = '#ea433580';
-                            e.currentTarget.style.background = 'rgba(234, 67, 53, 0.05)';
-                            e.currentTarget.style.boxShadow = 'none';
-                          }}
-                          title="Open Gmail Composer with pre-filled message"
+                          style={{ padding: '0.7rem 1.2rem', display: 'flex', alignItems: 'center', gap: '0.5rem', whiteSpace: 'nowrap' }}
+                          title="Open a pre-filled email to Tirth"
                         >
-                          Direct Gmail 🚀
+                          <Mail size={16} /> Email Directly
                         </button>
                       </div>
                     </motion.form>
@@ -4260,7 +4188,7 @@ export default function Home() {
       </section>
 
       {/* Cyberpunk Footer */}
-      <footer className="footer" style={{ background: '#020204', borderTop: '1px solid rgba(255,255,255,0.03)', padding: '3.5rem 0' }}>
+      <footer className="footer" style={{ background: '#070b14', borderTop: '1px solid rgba(255,255,255,0.03)', padding: '3.5rem 0' }}>
         <div className="container flex" style={{ flexDirection: 'column', alignItems: 'center', gap: '1.5rem' }}>
           <div className="flex" style={{ alignItems: 'center', gap: '0.5rem' }}>
             <Terminal size={18} className="text-gradient" />
@@ -4268,7 +4196,7 @@ export default function Home() {
               TIRTH<span className="text-gradient">.DEV</span>
             </span>
           </div>
-          <p style={{ fontSize: '0.9rem', color: '#71717a' }}>
+          <p style={{ fontSize: '0.9rem', color: '#64748b' }}>
             © {new Date().getFullYear()} Tirth Patel. Designed & Architected with pure Next.js & Framer Motion.
           </p>
         </div>
@@ -4286,8 +4214,8 @@ export default function Home() {
               height: isHovered ? 64 : 32,
               borderRadius: "50%",
               border: `1.5px solid ${isHovered ? 'var(--primary)' : 'rgba(255, 255, 255, 0.25)'}`,
-              backgroundColor: isHovered ? 'rgba(99, 102, 241, 0.05)' : 'transparent',
-              boxShadow: isHovered ? '0 0 20px rgba(99, 102, 241, 0.15)' : 'none',
+              backgroundColor: isHovered ? 'rgba(59, 130, 246, 0.05)' : 'transparent',
+              boxShadow: isHovered ? '0 0 20px rgba(59, 130, 246, 0.15)' : 'none',
               pointerEvents: "none",
               zIndex: 9999,
               display: "flex",
@@ -4312,7 +4240,7 @@ export default function Home() {
               </motion.span>
             )}
           </motion.div>
-          
+
           <motion.div
             style={{
               position: "fixed",

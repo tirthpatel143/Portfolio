@@ -73,7 +73,7 @@ export default function RootLayout({
         "@type": "Person",
         "@id": "https://tirthpatelportfolio08.vercel.app/#person",
         "name": "Tirth Patel",
-        "jobTitle": "Software Engineer & AI Orchestrator",
+        "jobTitle": "Jr. AI/ML Developer",
         "url": "https://tirthpatelportfolio08.vercel.app/",
         "image": "https://tirthpatelportfolio08.vercel.app/og-image.jpg",
         "description": "Tirth Patel, a professional Software Engineer & AI Orchestrator specializing in autonomous AI swarms, distributed systems, and premium web apps.",
@@ -117,17 +117,10 @@ export default function RootLayout({
           "name": "LDRP Institute of Technology and Research",
           "url": "https://www.ldrp.ac.in/"
         },
-        "worksFor": [
-          {
-            "@type": "Organization",
-            "name": "The Special Character",
-            "location": "Gandhinagar, India"
-          },
-          {
-            "@type": "Organization",
-            "name": "Zidio Development"
-          }
-        ]
+        "worksFor": {
+          "@type": "Organization",
+          "name": "iBoon Technology"
+        }
       },
       {
         "@type": "WebSite",
