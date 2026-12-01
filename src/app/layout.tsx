@@ -81,7 +81,7 @@ export default function RootLayout({
         "email": "tirth.p.patel143@gmail.com",
         "address": {
           "@type": "PostalAddress",
-          "addressLocality": "Gandhinagar",
+          "addressLocality": "Ahmedabad",
           "addressRegion": "Gujarat",
           "addressCountry": "IN"
         },

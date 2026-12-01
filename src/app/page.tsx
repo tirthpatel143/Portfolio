@@ -242,7 +242,7 @@ const timelineData: TimelineItem[] = [
     title: "AI/ML Intern",
     organization: "The Special Character",
     date: "Dec 2025 – Jun 2026",
-    location: "Gandhinagar, India",
+    location: "Ahmedabad, India",
     employment: "Internship · On-site",
     highlights: [
       "Designed a RAG-based document retrieval system using LangChain, LlamaIndex and PostgreSQL (pgvector).",
@@ -268,7 +268,7 @@ const timelineData: TimelineItem[] = [
     title: "B.E. in Information Technology",
     organization: "LDRP Institute of Technology and Research",
     date: "Aug 2022 – May 2026",
-    location: "Gandhinagar, Gujarat",
+    location: "Ahmedabad, Gujarat",
     description: "CGPA 8.27 / 10 (up to 7th semester). Coursework in machine learning, artificial intelligence, algorithms, DBMS, distributed systems and software engineering."
   },
   {
@@ -1520,7 +1520,7 @@ const faqItems = [
     agentLogs: [
       "🤖 [CONNECT] Core gateway connected. Sector parsed: SCHEDULER",
       "📅 [CHECK] Scanning global timezone calendars for Technical / AI engineering contracts...",
-      "🛡️ [LATENCY] Latency coordinates: Gandhinagar, Gujarat. Asynchronous sync active...",
+      "🛡️ [LATENCY] Latency coordinates: Ahmedabad, Gujarat. Asynchronous sync active...",
       "✅ [DECODED] Status set to: OPEN TO OPPORTUNITIES. Ready for high-impact roles."
     ]
   }
@@ -1786,7 +1786,7 @@ export default function Home() {
       case 'about':
         newHistory.push({
           type: 'output',
-          text: 'Tirth Patel | AI/ML Architect & Full Stack developer specializing in RAG systems, vector search optimization, and autonomous multi-agent pipelines. Currently in Gandhinagar, Gujarat.'
+          text: 'Tirth Patel | AI/ML Architect & Full Stack developer specializing in RAG systems, vector search optimization, and autonomous multi-agent pipelines. Currently in Ahmedabad, Gujarat.'
         });
         break;
       case 'skills':
@@ -2125,7 +2125,7 @@ export default function Home() {
               <div className="flex" style={{ gap: '2rem', flexWrap: 'wrap' }}>
                 <div className="flex" style={{ alignItems: 'center', gap: '0.5rem', color: '#64748b' }}>
                   <MapPin size={16} className="text-gradient" />
-                  <span style={{ fontSize: '0.9rem' }}>Gandhinagar, Gujarat</span>
+                  <span style={{ fontSize: '0.9rem' }}>Ahmedabad, Gujarat</span>
                 </div>
                 <div className="flex" style={{ alignItems: 'center', gap: '0.5rem', color: '#64748b' }}>
                   <Mail size={16} className="text-gradient" />
@@ -3966,7 +3966,7 @@ export default function Home() {
                     <Phone size={20} className="text-gradient" /> +91 6353782035
                   </a>
                   <div className="flex" style={{ gap: '0.8rem', color: '#94a3b8', fontSize: '1.05rem', alignItems: 'center' }}>
-                    <MapPin size={20} className="text-gradient" /> Gandhinagar, Gujarat, India
+                    <MapPin size={20} className="text-gradient" /> Ahmedabad, Gujarat, India
                   </div>
                 </div>
 
